@@ -423,7 +423,7 @@ def average_power_rating_thick_microstrip(w, h, t, er, f, tand, sigma, mu_r, rms
 
     # Temperature difference between line and ground for 1W input power
     dT = h / Kd * ((dPc/ We) + dPd / 2.0 / Weff)
-    return (dT_allowed/ dT)
+    return np.real(dT_allowed/ dT)
 
 def dc_current_rating_thick_microstrip(w, h, t, er, f, tand, sigma, mu_r, rms_roughness, Kd, dT_allowed):
     """
@@ -454,7 +454,7 @@ def dc_current_rating_thick_microstrip(w, h, t, er, f, tand, sigma, mu_r, rms_ro
     # Temperature difference between line and ground for 1W input power
     # dT = h / Kd * (dPc / We + dPd / 2.0 / Weff)
     Imax = csqrt( Kd * We * dT_allowed * sigma * w * t / h )
-    return Imax
+    return np.real(Imax)
 
 def dielectric_loss(eeff, er, f, tand):
     """
@@ -677,6 +677,10 @@ def microstrip_analysis(arg, defaultunits):
     f_transres = transverse_resonance_frequency_microstrip(er, h, w)
     f_limit = freq_limit_for_coupling_to_surface_modes_microstrip(er, h)
     I = dc_current_rating_thick_microstrip(w, h, t, er, freq, tand, sigma, mu, roughness, Kd, dT)
+    print(f"{Pave=}")
+    print(f"{I=}")
+    print( defaultunits[25])
+    print( defaultunits[26])
     argout = [Z, deg, dT, eeff, cond_loss, diel_loss, skindepth, f_te1, f_transres, f_limit, (length/
               ( (co/ csqrt(eeff)) )), csqrt(eeff) * Z / co, csqrt(eeff) / Z / co, 1.0 / skindepth / sigma, Pave, I]
     arg = arg + [prettystring(argout[i], defaultunits[len(arg) + i])

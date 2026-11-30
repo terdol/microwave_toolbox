@@ -7,6 +7,22 @@ import sympy as sp
 import operator as op
 from functools import reduce
 
+
+def s2z(S,Zref,smatrix_type=1):
+    n = S.shape[0]
+    G = sp.eye(n) * Zref
+    I0 = sp.eye(n)
+    if smatrix_type==1: # power
+        F = sp.Matrix(n,n, lambda i,j:sp.sqrt(1/(4*sp.Abs(sp.re(Zref)))) if i==j else 0)
+        Z = F.inv() * (I0 - S).inv() * (S * G + G.C) * F
+    elif smatrix_type==2: # clasical
+        F = sp.Matrix(n,n, lambda i,j:sp.sqrt(sp.Abs(sp.re(Zref)))/2/sp.Abs(Zref) if i==j else 0)
+        Z = F.inv() * (I0 - S).inv() * (S * G + G) * F
+    elif smatrix_type==3: # travelling
+        F = sp.Matrix(n,n, lambda i,j:sp.sqrt(1/(4*Zref)) if i==j else 0)
+        Z = F.inv() * (I0 - S).inv() * (S * G + G) * F
+    return Z
+
 def ideal_nport(N):
     """
     S-parameters of ideal N-port junction with equal reference impedances at all ports.

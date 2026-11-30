@@ -5,7 +5,7 @@ import matplotlib
 import matplotlib.pyplot as plt
 
 def get_smith(fig, rect=111, plot_impedance=True, plot_ticks=False, plot_admittance=True, plot_labels=True,
-              resticks=None, reactticks=None, xlim=(-1,1), ylim=(-1,1)):
+              resticks=None, reactticks=None, xlim=(-1,1), ylim=(-1,1), ax=None):
 
     # font definition
     font = {'family': 'sans-serif',
@@ -13,7 +13,9 @@ def get_smith(fig, rect=111, plot_impedance=True, plot_ticks=False, plot_admitta
             'weight': 'normal',
             'size': 18,
             }
-    if isinstance(rect, int):
+    if ax is not None:
+        ax = ax
+    elif isinstance(rect, int):
         ax = fig.add_subplot(rect)
     else: #3-tuple
         ax = fig.add_subplot(*rect)

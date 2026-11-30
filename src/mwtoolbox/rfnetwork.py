@@ -5,7 +5,7 @@ import sys
 import numpy as np
 from numpy.linalg import eig
 from numpy.typing import NDArray, ArrayLike, DTypeLike
-from typing import Any, Optional, Self
+from typing import Any, Optional # , Self
 from collections.abc import Callable
 
 try:
@@ -41,7 +41,7 @@ from .myconstants import c0
 fcoef = {"HZ": 1.0, "KHZ": 1e3, "MHZ": 1e6, "GHZ": 1e9, "THZ": 1e12}
 
 
-type numtype = int | float | complex
+# type numtype = int | float | complex
 
 
 def write_imp_dataset_files_for_hfss_numpy(
@@ -56,6 +56,7 @@ def write_imp_dataset_files_for_hfss_numpy(
     resi = np.vstack((freqs, iimp))
     np.savetxt(realimpfilename + ".tab", resr.T, delimiter="\t")
     np.savetxt(imagimpfilename + ".tab", resi.T, delimiter="\t")
+
 
 def write_imp_dataset_files_for_hfss(
     freqs: NDArray[np.float64],
@@ -123,9 +124,7 @@ def write_impedance_as_s1p(filename: str, frequencies: ArrayLike, Z: ArrayLike) 
             )
 
 
-def write_impedance_as_table(
-    filename: str, frequencies: NDArray, Z: NDArray
-) -> None:    
+def write_impedance_as_table(filename: str, frequencies: NDArray, Z: NDArray) -> None:
     """
     Saves impedance array to a file in a specific format.
 
@@ -147,7 +146,7 @@ def write_impedance_as_table(
             )
 
 
-def parse_format(line: str) -> tuple[str,str,str,Optional[numtype]]:
+def parse_format(line: str) -> tuple[str, str, str, Optional[int | float | complex]]:
     """
     Parse the option line of a Touchstone file.
 
@@ -157,7 +156,7 @@ def parse_format(line: str) -> tuple[str,str,str,Optional[numtype]]:
     Returns:
         4-tuple: data format, matrix type, frequency unit, ref. impedance
     """
-    refimpedance: Optional[numtype] = None
+    refimpedance: Optional[int | float | complex] = None
     line = line.strip().upper()
     a = line[1:].strip().split()
     for i in range(3):
@@ -312,8 +311,8 @@ def extract_gamma_ereff_all(
     files_Ls = list(zip(files, Ls))
     files_Ls.sort(key=lambda x: -x[1])
     pairs = list(itertools.combinations(files_Ls, 2))
-    eeff_all: tuple[NDArray,...] = ()
-    gamma_all: tuple[NDArray,...]  = ()
+    eeff_all: tuple[NDArray, ...] = ()
+    gamma_all: tuple[NDArray, ...] = ()
     for pair in pairs:
         (gamma, eeff) = extract_gamma_ereff(
             pair[0][0], pair[1][0], pair[0][1] - pair[1][1], sm
@@ -338,6 +337,7 @@ def cascade_2_ports(filenames: list[str]) -> "spfile":
         first.connect_network_1_conn(sp, 2, 1, False, inplace=1)
     return first
 
+
 def average_networks(networks: "list[spfile|str]") -> "spfile":
     """
     Averages a list of network files.
@@ -348,7 +348,9 @@ def average_networks(networks: "list[spfile|str]") -> "spfile":
     Returns:
         spfile: An spfile object representing the average of the input networks.
     """
-    spnetworks: "list[spfile]" = [spfile(x) if isinstance(x,str) else x for x in networks]
+    spnetworks: "list[spfile]" = [
+        spfile(x) if isinstance(x, str) else x for x in networks
+    ]
     nop = spnetworks[0].get_no_of_ports()
     freks = spnetworks[0].freqs
     outputnetwork = spfile(freqs=freks, n_ports=nop)
@@ -360,12 +362,12 @@ def average_networks(networks: "list[spfile|str]") -> "spfile":
 
 
 def untermination_method(
-    g1: numtype | NDArray,
-    g2: numtype | NDArray,
-    g3: numtype | NDArray,
-    gL1: numtype | NDArray,
-    gL2: numtype | NDArray,
-    gL3: numtype | NDArray,
+    g1: int | float | complex | NDArray,
+    g2: int | float | complex | NDArray,
+    g3: int | float | complex | NDArray,
+    gL1: int | float | complex | NDArray,
+    gL2: int | float | complex | NDArray,
+    gL3: int | float | complex | NDArray,
     returnS2P: bool = False,
     freqs: None | ArrayLike = None,
 ) -> "spfile | tuple[NDArray, NDArray, NDArray]":
@@ -429,9 +431,7 @@ def untermination_method(
 
 
 def thru_line_gamma_extraction(
-    thru: "str | spfile",
-    line: "str | spfile",
-    deltaL: float
+    thru: "str | spfile", line: "str | spfile", deltaL: float
 ) -> NDArray:
     """Extraction of transmission line propagation constant using S-parameters of THRU and LINE structures.
     Ref: Complex Permittivity Determination From Propagation Constant Measurements.
@@ -474,7 +474,7 @@ def thru_line_gamma_extraction(
 def thru_line_deembedding(
     thru_filename: "str|spfile",
     line_filename: "str|spfile",
-    make_symmetric: bool = True
+    make_symmetric: bool = True,
 ) -> "tuple[spfile, NDArray]":
     """Extraction of transition S-parameters from THRU and LINE measurements. Transitions on both sides are assumed to be identical. For output *spfile* objects, port-1 is launcher side and port-2 is transmission line side. The length difference between LINE and THRU should be ideally :math:`\lambda/4`.
     The reference impedance for the 2. port of the transition should be the same as the characteristic impedance of the interconnecting line. So the reference impedances of the output *spfile* should be adjusted (without renormalizing S-parameters) after calling this function. The minimum frequency in the S-parameter files should be such that the phase difference between the measurements should be smaller than 2:math:`\pi`.
@@ -710,7 +710,7 @@ def merge_spfiles(spfilelist: "list[spfile]") -> "spfile":
                     gammas[j] = [sps.gammas] * n_freqs
                 else:
                     gammas[j].extend([sps.gammas] * n_freqs)
-        elif len(sps.gammas)>0:
+        elif len(sps.gammas) > 0:
             for i in range(n_ports):
                 if not hasattr(sps.gammas[i], "__iter__"):
                     if cc == 0:
@@ -726,7 +726,9 @@ def merge_spfiles(spfilelist: "list[spfile]") -> "spfile":
     roworder = freqs.argsort()
     spout.freqs = freqs[roworder]
     try:
-        spout.refimpedance = [[refimpedance[p][k] for k in roworder] for p in range(n_ports)]
+        spout.refimpedance = [
+            [refimpedance[p][k] for k in roworder] for p in range(n_ports)
+        ]
     except Exception as e:
         print(f"Error at setting refimpedance: {repr(e)}")
         spout.refimpedance = None
@@ -812,8 +814,15 @@ class spfile:
         params(dict):
     """
 
-    def __init__(self, filename:str="", freqs:Optional[list|NDArray]=None, n_ports:int=1, skiplines:int=0,
-                 only_port_number:bool=False, force_number_of_ports:Optional[int]=None
+    def __init__(
+        self,
+        filename: str = "",
+        freqs: Optional[list | NDArray] = None,
+        n_ports: int = 1,
+        skiplines: int = 0,
+        only_port_number: bool = False,
+        force_number_of_ports: Optional[int] = None,
+        smatrix_type: int = 1,
     ):
         self.file_data_format: str = "DB"
         self.file_freq_unit: str = "HZ"
@@ -826,13 +835,15 @@ class spfile:
         self.abcddata: Optional[NDArray] = None
         self.tdata: Optional[NDArray] = None
         self.port_names: list[str] = []
-        self.gammas: Optional[NDArray] = np.array([])  # np.array with shape (n_ports, frequencypoints)
+        self.gammas: Optional[NDArray] = np.array(
+            []
+        )  # np.array with shape (n_ports, frequencypoints)
         self.inplace: int = 1
         self.sym_smatrix = None
         self.sym_params: dict = dict()
         self.undefinedYindices: set = set()
         self.undefinedZindices: set = set()
-        self.smatrix_type: int = 1
+        self.smatrix_type: int = smatrix_type
         self.header: list[str] = []  # comments in the file before the format line
         self.sparam_gen_func: Callable[[float], NDArray] = None
         self.sparam_mod_func: Callable[[float], NDArray] = None
@@ -871,7 +882,7 @@ class spfile:
     def copy(self):
         return deepcopy(self)
 
-    def set_smatrix_type(self, smatrix_type: int) -> Self:
+    def set_smatrix_type(self, smatrix_type: int): #  -> Self:
         self.smatrix_type = smatrix_type
         return self
 
@@ -889,7 +900,14 @@ class spfile:
         self.smatrix_type = smatrix_type
         self.change_ref_impedance(refimpedance)
 
-    def copy_data_from_spfile(self, local_i: int, local_j: int, source_i: int, source_j: int, sourcespfile: "spfile") -> None:
+    def copy_data_from_spfile(
+        self,
+        local_i: int,
+        local_j: int,
+        source_i: int,
+        source_j: int,
+        sourcespfile: "spfile",
+    ) -> None:
         """This method copies S-parameter data from another SPFILE object"""
         local_column = (local_i - 1) * self.n_ports + (local_j - 1)
         self.sdata[:, local_column] = sourcespfile.data_array(
@@ -927,10 +945,11 @@ class spfile:
         Returns:
             list of port numbers in order.
         """
-        return [self.port_names.index(n) + 1
-                if isinstance(n, str) else n for n in names]
+        return [
+            self.port_names.index(n) + 1 if isinstance(n, str) else n for n in names
+        ]
 
-    def port_numbers_from_names2(self, *names:list) -> tuple:
+    def port_numbers_from_names2(self, *names: list) -> tuple:
         """
         This function returns the list of port numbers corresponding to the port names given as input parameters. For each port name, the port number with closest name is returned. Levenshtein distance is used.
 
@@ -957,7 +976,7 @@ class spfile:
                 pn.append(dists[0][1])
         return tuple(pn)
 
-    def port_numbers_from_names3(self, *names: list, cutoff: float=0.3) -> tuple:
+    def port_numbers_from_names3(self, *names: list, cutoff: float = 0.3) -> tuple:
         """
         This function returns the list of port numbers corresponding to the port names given as input parameters. For each port name, the port number with closest name is returned. Difflib builtin library is used. By default, a cutoff value of 0.3 is used and -1 is returned when no match is found for an input port name.
 
@@ -1022,7 +1041,9 @@ class spfile:
             )
         return tuple(rnumbers)
 
-    def set_data_points(self, m: int, indices: tuple[int,...], x: numtype|list) -> None:
+    def set_data_points(
+        self, m: int, indices: tuple[int, ...], x: int | float | complex | list
+    ) -> None:
         """
         Set the value for some part of S-parameter data.
 
@@ -1044,7 +1065,7 @@ class spfile:
         self.tdata = None
         self.abcddata = None
 
-    def column_of_data(self, i:int, j:int) -> int:
+    def column_of_data(self, i: int, j: int) -> int:
         """
         Gets the indice of column at *sdata* matrix corresponding to :math:`S_{i j}`
         For internal use of the library.
@@ -1078,7 +1099,7 @@ class spfile:
         This function is used to set the values of symbolic variables of the network. This is used if the S-Matrix of the network is defined by an arithmetic expression containing symbolic variables. This property is used in conjunction with *sympy* library for symbolic manipulation. Arithmetic expression for S-Matrix is defined by ``set_sym_smatrix`` function.
 
         Args:
-            paramdict (dict): This is a dictionary containing the values of symbolic variables of the network
+            paramdict (dict): This is a dictionary containing the values of symbolic variables of the network.
         """
         self.sym_params = paramdict
         if self.sym_smatrix:
@@ -1092,7 +1113,7 @@ class spfile:
                 self.sparam_gen_func = lambda x: self.sym_smatrix.evalf()
             self.set_frequency_points(self.freqs)
 
-    def set_sparam_gen_func(self, func: Callable=None) -> None:
+    def set_sparam_gen_func(self, func: Callable = None) -> None:
         """
         This function is used to set the function that generates S-parameters from frequency.
 
@@ -1113,9 +1134,11 @@ class spfile:
         """
         self.sparam_mod_func = func
 
-    def set_smatrix_at_frequency_point(self, indices:list[int], smatrix:NDArray) -> None:
+    def set_smatrix_at_frequency_point(
+        self, indices: list[int], smatrix: NDArray
+    ) -> None:
         """
-        Set S-Matrix at frequency indices
+        Set S-Matrix at frequency indices.
 
         Args:
             indices (list): List of frequency indices
@@ -1132,7 +1155,7 @@ class spfile:
         self.tdata = None
         self.abcddata = None
 
-    def make_symmetric(self, kind: int=1, inplace: int=-1) -> "spfile":
+    def make_symmetric(self, kind: int = 1, inplace: int = -1) -> "spfile":
         """
         Make SPFILE symmetric by taking the average of S11 and S22. S12=S21 assumed.
 
@@ -1164,7 +1187,7 @@ class spfile:
         obj.abcddata = None
         return obj
 
-    def flip(self, inplace:int=0) -> "Optional[spfile]":
+    def flip(self, inplace: int = 0) -> "Optional[spfile]":
         """
         Special case of :snp2smp: function for 2-port networks.
 
@@ -1174,17 +1197,52 @@ class spfile:
         Returns:
             spfile: Modified spfile object
         """
-        if self.n_ports==2:
-            return self.snp2smp([2,1], inplace=inplace)
+        if self.n_ports == 2:
+            return self.snp2smp([2, 1], inplace=inplace)
         else:
             print("The number of ports should be 2 for flip operation!")
             return None
 
-    def snp2smp(self, ports: list[int], inplace: int=-1) -> "spfile":
+    def single2mixed_2ports(self, inplace: int = -1):
         """
-        This method changes the port numbering of the network port j of new network corresponds to ports[j] in old network.
+        This method changes the port numbering of the network. Port j of new network corresponds to ports[j] in old network. if the length of "ports" argument is lower than number of ports, remaining ports are terminated with current reference impedances and number of ports are reduced.
 
-        if the length of "ports" argument is lower than number of ports, remaining ports are terminated with current reference impedances and number of ports are reduced.
+            .. ditaa::
+
+                   +-------+
+                   |       |
+               1---+       +-----3
+                   |       |
+               2---+       +-----4
+                   |       |
+                   +-------+
+
+
+        Args:
+            inplace (int, optional): Object editing mode. 0 to return a new object, 1 to modify the current object. Defaults to -1.
+
+        Returns:
+            spfile: Modified spfile object
+        """
+        if inplace == -1:
+            inplace = self.inplace
+        if inplace == 0:
+            obj = deepcopy(self)
+            obj.inplace = 1
+        else:
+            obj = self
+        sdata = obj.sdata
+        ps = obj.n_ports
+        M = network.single2mixed_M()
+        for i in len(sdata):
+            S = np.matrix(sdata[i, :]).reshape(ps, ps)
+            S = M * S * M.I
+            sdata[i, :] = S.reshape(ps**2)
+        return obj
+
+    def snp2smp(self, ports: list[int], inplace: int = -1) -> "spfile":
+        """
+        This method changes the port numbering of the network. Port j of new network corresponds to ports[j] in old network. if the length of "ports" argument is lower than number of ports, remaining ports are terminated with current reference impedances and number of ports are reduced.
 
         Args:
             ports (list): New port order
@@ -1232,7 +1290,95 @@ class spfile:
         obj.abcddata = None
         return obj
 
-    def remove_duplicate_freqs(self, abstol: Optional[float]=None, reltol: Optional[float]=None, inplace: int=-1) -> "spfile":
+    def swap_ports(self, port_pairs: list[tuple[int, int]], inplace: int = -1):
+        """
+        Swap ports of the RF network. Easier alternative to snp2smp method.
+
+        Args:
+
+            port_pairs (list of tuples): A list of 2-tuples of integers showing the ports to be swapped. These port pairs are swapped in order.
+            inplace (int, optional): Object editing mode. 0 to return a new object, 1 to modify the current object. Defaults to -1.
+        Return:
+
+            SPFILE object.
+        """
+        if inplace == -1:
+            inplace = self.inplace
+        if inplace == 0:
+            obj = deepcopy(self)
+            obj.inplace = 1
+        else:
+            obj = self
+        port_order = list(range(1, obj.n_ports + 1))
+        for i, j in port_pairs:
+            port_order[i - 1], port_order[j - 1] = j, i
+        obj.snp2smp(port_order)
+        return obj
+
+    def remove_ports(self, ports: list[int], inplace: int = -1):
+        """
+        Remove given ports of the RF network from S-parameter
+        representation. Removed ports are still terminated with
+        current reference impedance. Easier alternative to snp2smp
+        method.
+
+        Args:
+
+            ports (list of ints): A list of ports to be removed.
+            inplace (int, optional): Object editing mode. 0 to return a new object, 1 to modify the current object. Defaults to -1.
+
+        Return:
+
+            SPFILE object.
+        """
+        if inplace == -1:
+            inplace = self.inplace
+        if inplace == 0:
+            obj = deepcopy(self)
+            obj.inplace = 1
+        else:
+            obj = self
+        port_order = list(range(1, obj.n_ports + 1))
+        for i in ports:
+            port_order.remove(i)
+        obj.snp2smp(port_order)
+        return obj
+
+    def remove_frequencies(self, freqs: list[float], tol: float = 1, inplace: int = -1):
+        """
+        Remove given frequencies.
+
+        Args:
+
+            freqs (list of floats): A list of frequencies to be removed.
+            inplace (int, optional): Object editing mode. 0 to return a new object, 1 to modify the current object. Defaults to -1.
+
+        Return:
+
+            SPFILE object.
+        """
+        if inplace == -1:
+            inplace = self.inplace
+        if inplace == 0:
+            obj = deepcopy(self)
+            obj.inplace = 1
+        else:
+            obj = self
+
+        boolarr = [False] * len(obj.freqs)
+        for fr in freqs:
+            boolarr1 = np.array(np.abs(obj.freqs - fr) < tol)
+            boolarr = boolarr | boolarr1
+        freqs = obj.freqs[~boolarr]
+        obj.set_frequency_points(freqs)
+        return obj
+
+    def remove_duplicate_freqs(
+        self,
+        abstol: Optional[float] = None,
+        reltol: Optional[float] = None,
+        inplace: int = -1,
+    ) -> "spfile":
         """This function removes duplicate frequency points. Latter frequency point is retained.
 
         Args:
@@ -1292,7 +1438,9 @@ class spfile:
 
         return obj
 
-    def scaledata(self, scale: float=1.0, dataindices: Optional[list[tuple[int,int]]]=None) -> None:
+    def scaledata(
+        self, scale: float = 1.0, dataindices: Optional[list[tuple[int, int]]] = None
+    ) -> None:
         """
         Multiply all elements in S-parameter matrices by *scale*.
         """
@@ -1300,9 +1448,9 @@ class spfile:
             for i in range(self.n_ports**2):
                 self.sdata[:, i] = self.sdata[:, i] * scale
         else:
-            for i,j in dataindices:
-                m = self.column_of_data(i,j)
-                self.sdata[:,m] = self.sdata[:, m] * scale
+            for i, j in dataindices:
+                m = self.column_of_data(i, j)
+                self.sdata[:, m] = self.sdata[:, m] * scale
         self.zdata = None
         self.ydata = None
         self.tdata = None
@@ -1315,7 +1463,7 @@ class spfile:
         self.read_file(self.file_name)
 
     @staticmethod
-    def get_port_count_from_extension(ext: str)-> int:
+    def get_port_count_from_extension(ext: str) -> int:
         """
         Extract number of ports from the extension of Touchstone file.
         """
@@ -1326,7 +1474,12 @@ class spfile:
             print(f"Wrong file extension ({ext})!")
             sys.exit(1)
 
-    def read_file(self, filename: str, skiplines: int=0, force_number_of_ports: Optional[int]=None) -> int:
+    def read_file(
+        self,
+        filename: str,
+        skiplines: int = 0,
+        force_number_of_ports: Optional[int] = None,
+    ) -> int:
         """
         Network data is read from file. *filename* attribute of object is set with given argument.
 
@@ -1346,7 +1499,11 @@ class spfile:
         self.file_name = file_name = str(filename)
         ext = file_name.split(".")[-1].lower()
         version = 2 if ext == "ts" else 1
-        ps = self.n_ports = force_number_of_ports if force_number_of_ports else self.get_port_count_from_extension(ext)
+        ps = self.n_ports = (
+            force_number_of_ports
+            if force_number_of_ports
+            else self.get_port_count_from_extension(ext)
+        )
 
         try:
             with open(file_name, "r") as f:
@@ -1456,7 +1613,11 @@ class spfile:
 
                     if x.lower().startswith("! port impedance"):
                         tempportimp = (
-                            x.lower().replace("!", "").replace("port impedance", "").strip().split()
+                            x.lower()
+                            .replace("!", "")
+                            .replace("port impedance", "")
+                            .strip()
+                            .split()
                         )
                         while index < len(linesread) - 1:
                             index = index + 1
@@ -1504,8 +1665,10 @@ class spfile:
         # this step is to omit noise and other data after S-parameters data.
         c = [1 + cmp(datalar[i, 0], datalar[i + 1, 0]) for i in range(nop - 1)]
 
-        if 1 in c: nop = c.index(1)
-        if 2 in c: nop = min(nop, c.index(2))
+        if 1 in c:
+            nop = c.index(1)
+        if 2 in c:
+            nop = min(nop, c.index(2))
 
         self.freqs = datalar[:, 0] * fcoef[self.file_freq_unit]
         data: np.ndarray[np.complex128] = np.zeros((nop, ps**2), dtype=np.complex128)
@@ -1517,7 +1680,9 @@ class spfile:
             #     data[:, i] = datalar[:nop, 2 * i + 1] + datalar[:nop, 2 * i + 2] * 1j
 
         elif self.file_data_format == "DB":
-            data = 10 ** (datalar[:nop, 1::2] / 20.0) * np.exp(1j * datalar[:nop, 2::2] * np.pi / 180)
+            data = 10 ** (datalar[:nop, 1::2] / 20.0) * np.exp(
+                1j * datalar[:nop, 2::2] * np.pi / 180
+            )
             # will be deleted after testing
             # for i in range(ps**2):
             #     data[:, i] = 10 ** (datalar[:nop, 2 * i + 1] / 20.0) * np.exp(
@@ -1592,7 +1757,8 @@ class spfile:
         return F
 
     def calc_yz(self, input="H"):
-        """This function calculates Y- and Z-Matrix data from an input
+        """
+        This function calculates Y- and Z-Matrix data from an input
         matrix type.
 
         Args:
@@ -1627,8 +1793,9 @@ class spfile:
         self.ydata = ydata
         self.zdata = zdata
 
-    def calc_s(self, input: str="H", impedance: float=50.0) -> None:
-        """This function calculates S-Matrix data from an in put
+    def calc_s(self, input: str = "H", impedance: float = 50.0) -> None:
+        """
+        This function calculates S-Matrix data from an in put
         matrix type. Works only for real reference impedance.
 
         Args:
@@ -1662,8 +1829,9 @@ class spfile:
                 sdata[i, :] = Sm.reshape(4)
         self.sdata = sdata
 
-    def calc_syz(self, input: str="S", indices: Optional[list]=None) -> None:
-        """This function, using one of S, Y and Z parameters,
+    def calc_syz(self, input: str = "S", indices: Optional[list] = None) -> None:
+        """
+        This function, using one of S, Y and Z parameters,
         calculates the other two parameters. Y and Z-matrices
         calculated separately instead of calculating one and taking
         inverse. Because one of them may be undefined for some
@@ -1717,7 +1885,9 @@ class spfile:
                         Ym = F.I * (Sm * G + G).I * (I0 - Sm) * F
                     self.ydata[i, :] = Ym.reshape(ps**2)
                 except Exception as e:
-                    print(f"{inspect.getframeinfo(inspect.currentframe()).lineno}: {repr(e)}")
+                    print(
+                        f"{inspect.getframeinfo(inspect.currentframe()).lineno}: {repr(e)}"
+                    )
                     print(f"Y-Matrix is undefined at frequency: {self.freqs[i]: f}\n")
                     self.undefinedYindices.add(i)
                     break
@@ -1749,7 +1919,9 @@ class spfile:
                     Ym = Zm.I
                     self.ydata[i, :] = Ym.reshape(ps**2)
                 except Exception as e:
-                    print(f"{inspect.getframeinfo(inspect.currentframe()).lineno}: {repr(e)}")
+                    print(
+                        f"{inspect.getframeinfo(inspect.currentframe()).lineno}: {repr(e)}"
+                    )
                     print(f"Y-Matrix is undefined at frequency: {self.freqs[i]: f}\n")
                     self.undefinedYindices.add(i)
                 if self.smatrix_type == 1:
@@ -1772,7 +1944,9 @@ class spfile:
                     Zm = Ym.I
                     self.zdata[i, :] = Zm.reshape(ps**2)
                 except Exception as e:
-                    print(f"{inspect.getframeinfo(inspect.currentframe()).lineno}: {repr(e)}")
+                    print(
+                        f"{inspect.getframeinfo(inspect.currentframe()).lineno}: {repr(e)}"
+                    )
                     print(f"Z-Matrix is undefined at frequency: {self.freqs[i]: f}\n")
                     self.undefinedZindices.add(i)
                 if self.smatrix_type == 1:
@@ -1781,7 +1955,7 @@ class spfile:
                     Sm = F * (I0 - G * Ym) * (I0 + G * Ym).I * F.I
                 self.sdata[i, :] = Sm.reshape(ps**2)
 
-    def calc_t_eigs(self, port1: int=1, port2: int=2) -> None:
+    def calc_t_eigs(self, port1: int = 1, port2: int = 2) -> None:
         """
         Eigenfunctions and Eigenvector of T-Matrix is calculated. Only power-wave formulation is implemented.
 
@@ -1797,7 +1971,7 @@ class spfile:
             # eigs, eigv = eig(T)
             eigen_values_vectors.append(eig(T))
 
-    def s2t(self) -> Self:
+    def s2t(self): # -> Self:
         """
         Calculate transmission matrix for 2-port networks.
 
@@ -1844,8 +2018,9 @@ class spfile:
         obj.abcddata = None
         return obj
 
-    def inverse_2port(self, inplace: int=-1) -> "spfile":
-        """Take inverse of 2-port data for de-embedding purposes. The reference impedance of the network is not changed.
+    def inverse_2port(self, inplace: int = -1) -> "spfile":
+        """
+        Take inverse of 2-port data for de-embedding purposes. The reference impedance of the network is not changed.
 
         Args:
             inplace (int, optional): Object editing mode. 0 to return a new object, 1 to modify the current object. Defaults to -1.
@@ -1876,7 +2051,7 @@ class spfile:
         obj.abcddata = None
         return obj
 
-    def s2abcd(self, port1: int=1, port2: int=2) -> NDArray:
+    def s2abcd(self, port1: int = 1, port2: int = 2) -> NDArray:
         """S-Matrix to ABCD matrix conversion between 2 chosen ports. Other ports are terminated with reference impedances
 
         Args:
@@ -1904,7 +2079,7 @@ class spfile:
         self.abcddata = abcddata
         return abcddata
 
-    def z_in(self, port: int=1, data_format: str="complex") -> NDArray:
+    def z_in(self, port: int = 1, data_format: str = "complex") -> NDArray:
         """Input impedance at port k. All ports are terminated with reference impedances.
 
         Args:
@@ -1924,7 +2099,26 @@ class spfile:
         data_format = data_format.lower()
         return change_format(Z, data_format)
 
-    def y_in(self, port: int=1, data_format: str="complex") -> NDArray:
+    def z_s_power_wave(
+        self, gamma_in: "float|complex|NDArray", port: int = 1
+    ) -> NDArray:
+        """Source impedance which gives gamma_in input reflection coefficient at specified port according to power-wave definition.
+
+        Args:
+            port (int, optional): Port number for input impedance. Default is 1.
+            gamma_in (float,complex,ndarray): Required reflection coefficient.
+
+        Returns:
+            numpy.ndarray: Array of impedance values for all frequencies
+        """
+        zin = self.z_in(port, data_format="complex")
+        G = gamma_in
+        z_s = (np.conj(G) * 2 * np.real(zin) - np.abs(G) ** 2 * zin - np.conj(zin)) / (
+            np.abs(G) ** 2 - 1
+        )
+        return z_s
+
+    def y_in(self, port: int = 1, data_format: str = "complex") -> NDArray:
         """Input admittance at port k. All ports are terminated with reference impedances.
 
         Args:
@@ -1936,7 +2130,7 @@ class spfile:
         """
         return change_format(1.0 / self.z_in(port), data_format)
 
-    def z_ref(self, port: int=1, data_format: str="complex") -> NDArray:
+    def z_ref(self, port: int = 1, data_format: str = "complex") -> NDArray:
         """Reference impedance at port k.
 
         Args:
@@ -1949,7 +2143,7 @@ class spfile:
         imp = self.prepare_ref_impedance_array(self.refimpedance)
         return change_format(imp[port - 1], data_format)
 
-    def gamma(self, port: int=1, data_format: str="complex") -> NDArray:
+    def gamma(self, port: int = 1, data_format: str = "complex") -> NDArray:
         """Propagation constant at port k. It uses the data written into the S-parameter files by HFSS.
 
         Args:
@@ -1959,9 +2153,9 @@ class spfile:
         Returns:
             numpy.ndarray: Array of values for all frequencies
         """
-        return change_format(self.gammas[port-1], data_format)
+        return change_format(self.gammas[port - 1], data_format)
 
-    def lambdag(self, port: int=1, data_format: str="complex") -> NDArray:
+    def lambdag(self, port: int = 1, data_format: str = "complex") -> NDArray:
         """Guided wavelength at port k. It uses the data written into the S-parameter files by HFSS.
 
         Args:
@@ -1971,9 +2165,15 @@ class spfile:
         Returns:
             numpy.ndarray: Array of values for all frequencies
         """
-        return change_format( 2 * np.pi / np.imag(self.gammas[port-1]), data_format)
+        return change_format(2 * np.pi / np.imag(self.gammas[port - 1]), data_format)
 
-    def z_load(self, gamma_in: float|NDArray, port1: int=1, port2: int=2, freqs_in: Optional[NDArray]=None) -> NDArray:
+    def z_load(
+        self,
+        gamma_in: float | NDArray,
+        port1: int = 1,
+        port2: int = 2,
+        freqs_in: Optional[NDArray] = None,
+    ) -> NDArray:
         """Calculates termination impedance at port2 that gives gamma_in reflection coefficient at port1.
 
         Args:
@@ -2000,7 +2200,7 @@ class spfile:
             Z = Zr * (1 + gamma_load) / (1 - gamma_load)
         return Z
 
-    def gmax(self, port1: int=1, port2: int=2, dB: bool=True) -> NDArray:
+    def gmax(self, port1: int = 1, port2: int = 2, dB: bool = True) -> NDArray:
         """Calculates Gmax from port1 to port2. Other ports are terminated with current reference impedances. If dB=True, output is in dB, otherwise it is a power ratio.
 
         Args:
@@ -2032,7 +2232,13 @@ class spfile:
         else:
             return gain
 
-    def gav(self, port1: int=1, port2: int=2, ZS: Optional[float|list|NDArray]=None, dB: bool=True) -> NDArray:
+    def gav(
+        self,
+        port1: int = 1,
+        port2: int = 2,
+        ZS: Optional[float | list | NDArray] = None,
+        dB: bool = True,
+    ) -> NDArray:
         """Available gain from port1 to port2. If dB=True, output is in dB, otherwise it is a power ratio.
 
             .. math:: G_{av}=\\frac{P_{av,toLoad}}{P_{av,fromSource}}
@@ -2068,7 +2274,13 @@ class spfile:
         else:
             return gain
 
-    def gop(self, port1: int=1, port2: int=2, ZL: Optional[float|list|NDArray]=None, dB: bool=True) -> NDArray:
+    def gop(
+        self,
+        port1: int = 1,
+        port2: int = 2,
+        ZL: Optional[float | list | NDArray] = None,
+        dB: bool = True,
+    ) -> NDArray:
         """Operating power gain from port1 to port2 with load impedance of ZL. If dB=True, output is in dB, otherwise it is a power ratio.
 
             .. math:: G_{op}=\\frac{P_{toLoad}}{P_{toNetwork}}
@@ -2106,7 +2318,13 @@ class spfile:
         else:
             return gain
 
-    def gop2(self, port1: int=1, port2: int=2, ZL: Optional[float|list|NDArray]=None, dB: bool=True) -> NDArray:
+    def gop2(
+        self,
+        port1: int = 1,
+        port2: int = 2,
+        ZL: Optional[float | list | NDArray] = None,
+        dB: bool = True,
+    ) -> NDArray:
         """Operating power gain from port1 to port2 with load impedance of ZL. If dB=True, output is in dB, otherwise it is a power ratio.
 
             .. math:: G_{op}=\\frac{P_{toLoad}}{P_{toNetwork}}
@@ -2140,7 +2358,9 @@ class spfile:
         else:
             return gain
 
-    def conj_match_uncoupled(self, ports:Optional[list]=None, inplace:int=-1, noofiters: int=50) -> "spfile":
+    def conj_match_uncoupled(
+        self, ports: Optional[list] = None, inplace: int = -1, noofiters: int = 50
+    ) -> "spfile":
         """Sets the reference impedance for given ports as the complex conjugate of output impedance at each port.
         The ports are assumed to be uncoupled. Coupling is taken care of by doing the same operation multiple times.
 
@@ -2168,7 +2388,7 @@ class spfile:
             obj.change_ref_impedance(imp)
         return obj
 
-    def Z_conjmatch(self, port1: int=1, port2: int=2) -> tuple[complex, complex]:
+    def Z_conjmatch(self, port1: int = 1, port2: int = 2) -> tuple[complex, complex]:
         """Calculates source and load impedances for simultaneous conjugate match.
 
         Args:
@@ -2197,7 +2417,14 @@ class spfile:
         ZL = 50.0 * (1 + GL) / (1 - GL)
         return (ZS, ZL)
 
-    def gt(self, port1:int=1, port2:int=2, ZS:  Optional[float|list|NDArray]=None, ZL:  Optional[float|list|NDArray]=None, dB: bool=True) -> NDArray:
+    def gt(
+        self,
+        port1: int = 1,
+        port2: int = 2,
+        ZS: Optional[float | list | NDArray] = None,
+        ZL: Optional[float | list | NDArray] = None,
+        dB: bool = True,
+    ) -> NDArray:
         """This method calculates transducer gain (GT) from port1 to port2. Source and load impedances can be specified independently. If any one of them is not specified, current reference impedance is used for that port. Other ports are terminated by reference impedances. This calculation can also be done using impedance renormalization.
 
             .. math:: G_{av}=\\frac{P_{load}}{P_{av,fromSource}}
@@ -2237,13 +2464,50 @@ class spfile:
         else:
             return gain
 
-    def interpolate_data(self, datain: list|NDArray, freqs: list|NDArray, freqsin: Optional[list|NDArray]=None, interptype: str="spline") -> NDArray:
+    def loss(
+        self,
+        port1: int = 1,
+        port2: int = 2,
+        ZS: Optional[float | list | NDArray] = None,
+        ZL: Optional[float | list | NDArray] = None,
+        dB: bool = True,
+    ) -> NDArray:
+        """This method calculates loss (dB-ratio of power loss to input power) from port1 to port2. Source and load impedances can be specified independently. If any one of them is not specified, current reference impedance is used for that port. Other ports are terminated by reference impedances. This calculation can also be done using impedance renormalization.
+
+        Args:
+            port1 (int, optional): Index of source port. Defaults to 1.
+            port2 (int, optional): Index of load port. Defaults to 2.
+            dB (bool, optional): Enable dB output. Defaults to True.
+            ZS (float, optional): Source impedance. Defaults to 50.0.
+            ZL (float, optional): Load impedance. Defaults to 50.0.
+
+        Returns:
+            numpy.ndarray: Array of loss values for all frequencies
+        """
+        imp = self.prepare_ref_impedance_array(self.refimpedance)
+        if not ZS:
+            ZS = imp[port1 - 1]
+        if not ZL:
+            ZL = imp[port2 - 1]
+        tsp = self.change_ref_impedance(50.0, 0).snp2smp([port1, port2], inplace=0)
+        tsp.change_ref_impedance([ZS, ZL], inplace=1)
+        s21m = tsp.S(2, 1, "mag")
+        loss = (1.0 - s21m**2)
+        return 10*np.log10(loss)
+
+    def interpolate_data(
+        self,
+        datain: list | NDArray,
+        freqs: list | NDArray,
+        freqsin: Optional[list | NDArray] = None,
+        interptype: str = "spline",
+    ) -> NDArray:
         """Calculate new data corresponding to new frequency points
         *freqs* by interpolation from original data corresponding to
         current frequency points of the network.
 
         Args: data (numpy.ndarray or list): Original data specified at
-            current frequency points of the network. 
+            current frequency points of the network.
             freqs (numpy.ndarray or list): New frequency list.
             freqsin (numpy.ndarray or list): Input frequency list which datain
             corresponds to. If None, own freqs attribute of spfile
@@ -2259,7 +2523,9 @@ class spfile:
         if freqsin is None:
             freqsin = self.freqs
 
-        if "scipy.interpolate" in sys.modules and not interptype.lower().startswith("lin"):
+        if "scipy.interpolate" in sys.modules and not interptype.lower().startswith(
+            "lin"
+        ):
             if np.iscomplexobj(data):
                 fnewdatar = scipy.interpolate.CubicSpline(
                     freqsin, np.real(data), extrapolate=True
@@ -2280,7 +2546,7 @@ class spfile:
             else:
                 return np.interp(freqs, freqsin, data)
 
-    def return_s2p(self, port1: int=1, port2: int=2, **kwargs) -> tuple:
+    def return_s2p(self, port1: int = 1, port2: int = 2, **kwargs) -> tuple:
         """Return 2-port S-parameters tuple between port1- and port-2."""
 
         s11 = self.S(port1, port1, "COMPLEX", **kwargs)
@@ -2289,7 +2555,7 @@ class spfile:
         s22 = self.S(port2, port2, "COMPLEX", **kwargs)
         return s11, s12, s21, s22
 
-    def stability_factor_mu1(self, port1: int=1, port2: int=2, **kwargs):
+    def stability_factor_mu1(self, port1: int = 1, port2: int = 2, **kwargs):
         """Calculates :math:`\mu_1` stability factor, from port1 to port2. Other ports are terminated with reference impedances.
 
         Args:
@@ -2305,7 +2571,7 @@ class spfile:
         mu1 = (1.0 - abs(s11) ** 2) / (abs(s22 - d * s11.conjugate()) + abs(s21 * s12))
         return mu1
 
-    def stability_factor_mu2(self, port1: int=1, port2: int=2, **kwargs):
+    def stability_factor_mu2(self, port1: int = 1, port2: int = 2, **kwargs):
         """Calculates :math:`\mu_2` stability factor, from port1 to port2. Other ports are terminated with reference impedances.
 
         Args:
@@ -2321,7 +2587,7 @@ class spfile:
         mu2 = (1.0 - abs(s22) ** 2) / (abs(s11 - d * s22.conj()) + abs(s21 * s12))
         return mu2
 
-    def stability_factor_k(self, port1: int=1, port2: int=2, **kwargs):
+    def stability_factor_k(self, port1: int = 1, port2: int = 2, **kwargs):
         """Calculates *k* stability factor, from port1 to port2. Other ports are terminated with reference impedances.
 
         Args:
@@ -2339,7 +2605,12 @@ class spfile:
         K = (1 - abs(s11) ** 2 - abs(s22) ** 2 + abs(d) ** 2) / (2 * abs(s21 * s12))
         return K
 
-    def change_ref_impedance(self, Znewinput: float|list, port_numbers: Optional[list[int]]=None, inplace: int=-1) -> "spfile":
+    def change_ref_impedance(
+        self,
+        Znewinput: float | list,
+        port_numbers: Optional[list[int]] = None,
+        inplace: int = -1,
+    ) -> "spfile":
         """Changes reference impedance and re-calculates S-parameters.
 
         Args:
@@ -2431,7 +2702,7 @@ class spfile:
 
         return obj
 
-    def prepare_ref_impedance_array(self, imparray: Optional[list]=None) -> NDArray:
+    def prepare_ref_impedance_array(self, imparray: Optional[list] = None) -> NDArray:
         """Turns reference impedance array which is composed of numbers,arrays, functions or 1-ports to numerical array which is composed of numbers and arrays. It is made sure that :math:`Re(Z)\neq 0`. Mainly for internal use.
 
         Args:
@@ -2472,13 +2743,13 @@ class spfile:
 
     def impulse_response(
         self,
-        i: int=2,
-        j: int=1,
-        dc_interp: int=1,
-        dc_value: float=0.0,
-        max_time_step: float=1.0,
-        freq_res_coef: float=1.0,
-        window_name: str="blackman",
+        i: int = 2,
+        j: int = 1,
+        dc_interp: int = 1,
+        dc_value: float = 0.0,
+        max_time_step: float = 1.0,
+        freq_res_coef: float = 1.0,
+        window_name: str = "blackman",
     ) -> tuple:
         """Calculates impulse response of :math:`S_{i j}`
 
@@ -2565,13 +2836,13 @@ class spfile:
 
     def impulse_response_banded(
         self,
-        i: int=2,
-        j: int=1,
-        dc_interp: int=1,
-        dc_value: float=0.0,
-        max_time_step: float=1.0,
-        freq_res_coef: float=1.0,
-        window_name: str="blackman",
+        i: int = 2,
+        j: int = 1,
+        dc_interp: int = 1,
+        dc_value: float = 0.0,
+        max_time_step: float = 1.0,
+        freq_res_coef: float = 1.0,
+        window_name: str = "blackman",
     ):
         """Calculates impulse response of :math:`S_{i j}`
 
@@ -2684,9 +2955,8 @@ class spfile:
         )
 
     def __sub__(self, SP2: "spfile") -> "spfile":
-        """Implements SP1-SP2.
-        Deembeds SP2 from port-2 of SP1.
-        Port ordering is as follows:
+        """
+        Implements SP1-SP2. Deembeds SP2 from port-2 of SP1. Port ordering is as follows:
         (1)-SP1-(2)---(1)-SP2-(2)
         SP1 is the instance caling this function (self).
 
@@ -2721,7 +2991,8 @@ class spfile:
         return sonuc
 
     def __neg__(self) -> "spfile":
-        """Calculates an spfile object for two-port networks which is the inverse of this network. This is used to use + and - signs to cascade or deembed 2-port blocks.
+        """
+        Calculates an spfile object for two-port networks which is the inverse of this network. This is used to use + and - signs to cascade or deembed 2-port blocks.
 
         Returns:
             spfile:
@@ -2737,7 +3008,8 @@ class spfile:
         return output
 
     def __add__(self, SP2: "spfile") -> "spfile":
-        """Implements SP1+SP2. Cascades port-1 of SP2 to port-2 of SP1. Port ordering is shown in the following diagram. Reference impedances of original ports (port-1 of SP1 and port-2 of SP2) are preserved.
+        """
+        Implements SP1+SP2. Cascades port-1 of SP2 to port-2 of SP1. Port ordering is shown in the following diagram. Reference impedances of original ports (port-1 of SP1 and port-2 of SP2) are preserved.
 
             .. ditaa::
 
@@ -2800,7 +3072,8 @@ class spfile:
         return sonuc
 
     def check_passivity(self) -> tuple[list[int], NDArray, list]:
-        """This method determines the frequencies and frequency indices at which the network is not passive.
+        """
+        This method determines the frequencies and frequency indices at which the network is not passive.
         Reference: Fast Passivity Enforcement of S-parameter Macromodels by Pole Perturbation.pdf
         For a better discussion: "S-parameter Quality Metrics (Yuriy Shlepnev)"
 
@@ -2819,8 +3092,9 @@ class spfile:
                 eigenvalues.append(sorted(eigs))
         return indices, self.freqs[indices], eigenvalues
 
-    def restore_passivity(self, inplace:int=-1) -> "spfile":
-        """Make the network passive by minimum modification.
+    def restore_passivity(self, inplace: int = -1) -> "spfile":
+        """
+        Make the network passive by minimum modification.
         Reference: Fast and Optimal Algorithms for Enforcing Reciprocity, Passivity and Causality in S-parameters.pdf
 
         Args:
@@ -2961,9 +3235,16 @@ class spfile:
                 sdata[index, y] = smatrix[(y / ps), y % ps]
 
     def write2file(
-        self, filename: str="", parameter: str="S", freq_unit: str="", data_format: str="", normalized: Optional[float]=50.0, write_imps: bool=True
+        self,
+        filename: str = "",
+        parameter: str = "S",
+        freq_unit: str = "",
+        data_format: str = "",
+        normalized: Optional[float] = 50.0,
+        write_imps: bool = True,
     ):
-        """This function writes a parameter (S, Y or Z) file. If the filename given does not have the proper filename extension, it is corrected.
+        """
+        This function writes a parameter (S, Y or Z) file. If the filename given does not have the proper filename extension, it is corrected.
 
         Args:
             filename (str, optional): Filename to be written. Defaults to "".
@@ -3009,7 +3290,7 @@ class spfile:
                     "# " + freq_unit + " " + parameter + " " + data_format + " R 1.0\n"
                 )
         for i, portname in enumerate(self.port_names):
-            f.write(f"! Port[{i+1}] = {portname}\n")
+            f.write(f"! Port[{i + 1}] = {portname}\n")
 
         freqs = self.freqs
 
@@ -3047,7 +3328,10 @@ class spfile:
                         end="",
                         file=f,
                     )
-
+                    if (j + 1) % max_params_per_line == 0 and j < (ps**2 - 1):
+                        print("\n     ", end="", file=f)
+                    elif j != ps**2 - 1:
+                        print("  ", end="", file=f)
                 if not normalized and write_imps:
                     print(
                         "! Port  "
@@ -3070,7 +3354,7 @@ class spfile:
                         file=f,
                     )
                     if (j + 1) % max_params_per_line == 0 and j < (ps**2 - 1):
-                        print("\n", end="", file=f)
+                        print("\n     ", end="", file=f)
                     elif j != ps**2 - 1:
                         print("  ", end="", file=f)
                 if not normalized and write_imps:
@@ -3115,8 +3399,11 @@ class spfile:
         print("", file=f)
         f.close()
 
-    def connect_2_ports_list(self, conns: list[tuple[int,int]], inplace:int=-1) -> "spfile":
-        """Short circuit ports together one-to-one. Short circuited ports are removed.
+    def connect_2_ports_list(
+        self, conns: list[tuple[int, int]], inplace: int = -1
+    ) -> "spfile":
+        """
+        Short circuit ports together one-to-one. Short circuited ports are removed.
         Ports that will be connected are given as tuples in list *conns*
         i.e. conns=[(p1,p2),(p3,p4),..]
         The order of remaining ports is kept.
@@ -3136,7 +3423,7 @@ class spfile:
             obj.inplace = 1
         else:
             obj = self
-        conns = [[i,j] for i,j in conns]
+        conns = [[i, j] for i, j in conns]
         for i in range(len(conns)):
             k, m = conns[i]
             obj.connect_2_ports(k, m)
@@ -3145,8 +3432,9 @@ class spfile:
                 conns[j][1] = conns[j][1] - (conns[j][1] > k) - (conns[j][1] > m)
         return obj
 
-    def connect_2_ports(self, k: int, m: int, inplace: int=-1) -> "spfile":
-        """Port-m is connected to port-k and both ports are removed.
+    def connect_2_ports(self, k: int, m: int, inplace: int = -1) -> "spfile":
+        """
+        Port-m is connected to port-k and both ports are removed.
         Reference: QUCS technical.pdf, S-parameters in CAE programs, p.29
 
         Args:
@@ -3165,16 +3453,14 @@ class spfile:
         else:
             obj = self
         k, m = min(k, m), max(k, m)
-        
+
         if not hasattr(obj.refimpedance, "__iter__"):
             objrefimp = [obj.refimpedance] * obj.n_ports
         else:
             objrefimp = obj.refimpedance
 
         newrefimpedance = (
-            list(objrefimp[: k - 1])
-            + list(objrefimp[k : m - 1])
-            + list(objrefimp[m:])
+            list(objrefimp[: k - 1]) + list(objrefimp[k : m - 1]) + list(objrefimp[m:])
         )
         port_names = (
             obj.port_names[: k - 1] + obj.port_names[k : m - 1] + obj.port_names[m:]
@@ -3210,8 +3496,53 @@ class spfile:
         obj.abcddata = None
         return obj
 
-    def connect_2_ports_retain(self, k: int, m: int, inplace: int=-1) -> "spfile":
-        """Port-m is connected to port-k and both ports are removed. New port becomes the last port of the circuit.
+    def convert_2_ports_single_ended_to_mixed_mode(
+        self,
+        p1: int,
+        p2: int,
+        convention: int = 1,
+        impedance: float = 50.0,
+        inplace: int = -1,
+    ) -> "spfile":
+        """
+        Remove p1 and p2 ports and add an even (common) mode of p1 and p2 and add an odd (differential) mode (p1+, p2-). The difference between definitions of common/differential and even/odd conventions is the reference impedance.
+
+        Zdiff = 2*Zodd
+        Zcommon = Zoe/2
+
+        Args:
+            p1 (int): First port.
+            p2 (int): Second port.
+            convention (int, optional): If 1 use differential/common mode, else use odd/even mode definitions.
+            inplace (int, optional): Object editing mode. 0 to return a new object, 1 to modify the current object. Defaults to -1.
+
+        Returns:
+            spfile: New *spfile* object
+        """
+        if inplace == -1:
+            inplace = self.inplace
+        if inplace == 0:
+            obj = deepcopy(self)
+            obj.inplace = 1
+        else:
+            obj = self
+        pnames = [
+            obj.port_names[p1 - 1],
+            obj.port_names[p2 - 1],
+            f"Even_{obj.port_names[p1 - 1]}_{obj.port_names[p2 - 1]}",
+            f"Odd_{obj.port_names[p1 - 1]}_{obj.port_names[p2 - 1]}",
+        ]
+        s2m = spfile.ideal_single2mixed(
+            freqs=obj.freqs, portnames=pnames, impedance=impedance
+        )
+        if convention == 1:
+            s2m.refimpedance = [impedance, impedance, impedance / 2, impedance * 2]
+        obj.connect_network_multi_conn(s2m, [(p1, 1), (p2, 2)], inplace=1)
+        return obj
+
+    def connect_2_ports_retain(self, k: int, m: int, inplace: int = -1) -> "spfile":
+        """
+        Port-m is connected to port-k and both ports are removed. New port becomes the last port of the circuit.
         Reference: QUCS technical.pdf, S-parameters in CAE programs, p.29
 
         Args:
@@ -3239,7 +3570,9 @@ class spfile:
         obj.connect_2_ports(k, ps)
         return obj
 
-    def connect_network_1_conn_retain(self, EX: "spfile", k: int, m: int, inplace: int=-1) -> "spfile":
+    def connect_network_1_conn_retain(
+        self, EX: "spfile", k: int, m: int, inplace: int = -1
+    ) -> "spfile":
         """Port-m of EX circuit is connected to port-k of this circuit. This connection point will also be a port. Remaining ports of EX are added to the port list of this circuit in order. The port of connection point will be the last port of the final network.
         Reference: QUCS technical.pdf, S-parameters in CAE programs, p.29
 
@@ -3277,8 +3610,11 @@ class spfile:
         obj.connect_network_1_conn(ex, k, psex, False, inplace=1)
         return obj
 
-    def connect_network_multi_conn(self, EX: "spfile", port_pairs: list[tuple[int,int]], inplace: int=-1) -> "spfile":
-        """Make multiple connections between this *spfile* object and *EX*. Connected ports are removed.
+    def connect_network_multi_conn(
+        self, EX: "spfile", port_pairs: list[tuple[int, int]], inplace: int = -1
+    ) -> "spfile":
+        """
+        Make multiple connections between this *spfile* object and *EX*. Connected ports are removed.
         Ports that will be connected are given as tuples in *port_pairs* list
         i.e. port_pairs=[(p1,p2),(p3,p4),..].
         The index of the remaining ports of this *spfile* objects are retained.
@@ -3313,9 +3649,17 @@ class spfile:
         obj.connect_2_ports_list(newportlist)
         return obj
 
-    def connect_network_1_conn(self, EX: "spfile", k: int, m: int, preserveportnumbers: bool=False, inplace: int=-1) -> "spfile":
-        """Port-m of EX circuit is connected to port-k of this circuit. Both of these ports will be removed.
-        Remaining ports of EX are added to the port list of this circuit in order.
+    def connect_network_1_conn(
+        self,
+        EX: "spfile",
+        k: int,
+        m: int,
+        preserveportnumbers: bool = False,
+        preserveportnames: bool = False,
+        inplace: int = -1,
+    ) -> "spfile":
+        """
+        Port-m of EX circuit is connected to port-k of this circuit. Both of these ports will be removed. Remaining ports of EX are added to the port list of this circuit in order.
         Reference: QUCS technical.pdf, S-parameters in CAE programs, p.29
 
         Args:
@@ -3336,6 +3680,8 @@ class spfile:
         else:
             obj = self
 
+        current_port_names = obj.port_names[:]
+
         if not hasattr(obj.refimpedance, "__iter__"):
             objrefimp = [obj.refimpedance] * obj.n_ports
         else:
@@ -3345,7 +3691,7 @@ class spfile:
             exrefimp = [EX.refimpedance] * EX.n_ports
         else:
             exrefimp = EX.refimpedance
-            
+
         newrefimpedance = (
             list(objrefimp[: k - 1])
             + list(objrefimp[k:])
@@ -3410,15 +3756,20 @@ class spfile:
             portorder = list(range(1, ps + 1))
             portorder.insert(k - 1, portorder.pop(ps1 - 1))
             obj.snp2smp(portorder)
+            if preserveportnames:
+                obj.port_names[: len(current_port_names)] = current_port_names
         obj.zdata = None
         obj.ydata = None
         obj.tdata = None
         obj.abcddata = None
+
         return obj
 
-    def add_abs_noise(self, dbnoise: float=0.1, phasenoise: float=0.1, inplace: int=-1) -> "spfile":
-        """This method adds random amplitude and phase noise to the S-parameter data.
-        Mean value for both noises are 0.
+    def add_abs_noise(
+        self, dbnoise: float = 0.1, phasenoise: float = 0.1, inplace: int = -1
+    ) -> "spfile":
+        """
+        This method adds random amplitude and phase noise to the S-parameter data. Mean value for both noises are 0.
 
         Args:
             dbnoise (float, optional): Standard deviation of amplitude noise in dB. Defaults to 0.1.
@@ -3459,11 +3810,19 @@ class spfile:
         obj.abcddata = None
         return obj
 
-    def smoothing(self, smoothing_length: int=5, inplace: int=-1) -> "spfile":
-        """This method applies moving average smoothing to the S-parameter data
+    def smoothing(
+        self,
+        smoothing_length: int = 5,
+        params: Optional[list[tuple[int, ...]]] = None,
+        freq_limits=(None, None),
+        inplace: int = -1,
+    ) -> "spfile":
+        """
+        This method applies moving average smoothing to the S-parameter data
 
         Args:
             smoothing_length (int, optional): Number of points used for smoothing. Defaults to 5.
+            params(list, optional): list of 2-tuples of parameters (like [(1,1),(2,2),(2,1)])
             inplace (int, optional): object editing mode. Defaults to -1.
 
         Returns:
@@ -3478,14 +3837,38 @@ class spfile:
             obj = self
         n = obj.n_ports**2
         ynew = []
-        sdata = np.zeros((len(obj.freqs), n), dtype=complex)
-        for j in range(n):
+
+        f1, f2 = freq_limits
+
+        if f1 is None:
+            n1 = 0
+        else:
+            temp = [x > f1 * 0.99999 for x in obj.freqs]
+            n1 = temp.index(True)
+
+        if f2 is None:
+            n2 = len(obj.freqs)
+        else:
+            temp = [x < f2 * 1.00001 for x in obj.freqs]
+            n2 = temp.index(False)
+
+        # sdata = np.zeros((len(obj.freqs), n), dtype=complex)
+        sdata = obj.sdata
+
+        if params is None:
+            params = list(itertools.product(list(range(1, obj.n_ports + 1)), repeat=2))
+        print(f"{params=}")
+
+        for p1, p2 in params:
+            j = obj.column_of_data(p1, p2)
             ydb = np.array(
-                [20 * np.log10(abs(obj.sdata[k, j])) for k in range(len(obj.freqs))]
+                # [20 * np.log10(abs(obj.sdata[k, j])) for k in range(len(obj.freqs))]
+                [20 * np.log10(abs(obj.sdata[k, j])) for k in range(n1, n2)]
             )
             yphase = (
                 np.unwrap(
-                    [np.angle(obj.sdata[k, j], deg=0) for k in range(len(obj.freqs))]
+                    # [np.angle(obj.sdata[k, j], deg=0) for k in range(len(obj.freqs))]
+                    [np.angle(obj.sdata[k, j], deg=0) for k in range(n1, n2)]
                 )
                 * 180.0
                 / np.pi
@@ -3496,7 +3879,8 @@ class spfile:
             ynew = ynew_mag * (
                 np.cos(ynew_ph * np.pi / 180) + 1.0j * np.sin(ynew_ph * np.pi / 180)
             )
-            sdata[:, j] = ynew
+            # sdata[:, j] = ynew
+            sdata[n1:n2, j] = ynew
         obj.sdata = sdata
         obj.zdata = None
         obj.ydata = None
@@ -3504,7 +3888,9 @@ class spfile:
         obj.abcddata = None
         return obj
 
-    def interpolate(self, number_of_points: int=5, interptype: str="spline", inplace: int=-1) -> "spfile":
+    def interpolate(
+        self, number_of_points: int = 5, interptype: str = "spline", inplace: int = -1
+    ) -> "spfile":
         """This method increases the number of frequencies through interpolation.
 
         Args:
@@ -3536,7 +3922,9 @@ class spfile:
         sdata = np.zeros((len(frequencies), n), dtype=complex)
         for j in range(n):
             data_orig = obj.sdata[:, j]
-            data_new = obj.interpolate_data(data_orig, frequencies, interptype=interptype)
+            data_new = obj.interpolate_data(
+                data_orig, frequencies, interptype=interptype
+            )
             sdata[:, j] = data_new
         obj.sdata = sdata
         obj.freqs = frequencies
@@ -3548,19 +3936,21 @@ class spfile:
 
     def data_array(
         self,
-        data_format: str="DB",
-        M: str="S",
-        i: int=1,
-        j: int=1,
-        freqs: Optional[list|NDArray]=None,
-        ref: "Optional[spfile]"=None,
-        DCInt: float=0,
-        DCValue: float=0.0,
-        smoothing: int=0,
-        interp_coeff: int=0,
-        interptype: str="spline"
+        data_format: str = "DB",
+        M: str = "S",
+        i: int = 1,
+        j: int = 1,
+        freqs: Optional[list | NDArray] = None,
+        ref: "Optional[spfile]" = None,
+        DCInt: float = 0,
+        DCValue: float = 0.0,
+        smoothing: int = 0,
+        interp_coeff: int = 0,
+        interptype: str = "spline",
+        unwrap_period=2 * np.pi,
     ) -> NDArray:
-        """Return a network parameter between ports *i* and *j* (:math:`M_{i j}`) at specified frequencies in specified format.
+        """
+        Return a network parameter between ports *i* and *j* (:math:`M_{i j}`) at specified frequencies in specified format.
 
         Args:
             data_format (str, optional): Defaults to "DB". The format of the data returned. Possible values (case insensitive):
@@ -3664,7 +4054,10 @@ class spfile:
             ydb = np.concatenate(
                 [dcdb, 20 * np.log10(abs(self.sdata[:, n]) + mag_threshold)]
             )
-            yph = np.unwrap(np.concatenate([dcph, np.angle(self.sdata[:, n], deg=0)]))
+            yph = np.unwrap(
+                np.concatenate([dcph, np.angle(self.sdata[:, n], deg=0)]),
+                period=unwrap_period,
+            )
 
         elif M == "Y":
             if self.ydata is None:
@@ -3677,7 +4070,10 @@ class spfile:
             ydb = np.concatenate(
                 [dcdb, 20 * np.log10(abs(self.ydata[:, n]) + mag_threshold)]
             )
-            yph = np.unwrap(np.concatenate([dcph, np.angle(self.ydata[:, n], deg=0)]))
+            yph = np.unwrap(
+                np.concatenate([dcph, np.angle(self.ydata[:, n], deg=0)]),
+                period=unwrap_period,
+            )
 
         elif M == "T":
             if self.tdata is None:
@@ -3685,7 +4081,10 @@ class spfile:
             ydb = np.concatenate(
                 [dcdb, 20 * np.log10(abs(self.tdata[:, n]) + mag_threshold)]
             )
-            yph = np.unwrap(np.concatenate([dcph, np.angle(self.tdata[:, n], deg=0)]))
+            yph = np.unwrap(
+                np.concatenate([dcph, np.angle(self.tdata[:, n], deg=0)]),
+                period=unwrap_period,
+            )
 
         elif M == "Z":
             if self.zdata is None:
@@ -3698,7 +4097,10 @@ class spfile:
             ydb = np.concatenate(
                 [dcdb, 20 * np.log10(abs(self.zdata[:, n]) + mag_threshold)]
             )
-            yph = np.unwrap(np.concatenate([dcph, np.angle(self.zdata[:, n], deg=0)]))
+            yph = np.unwrap(
+                np.concatenate([dcph, np.angle(self.zdata[:, n], deg=0)]),
+                period=unwrap_period,
+            )
 
         elif M == "ABCD":
             if self.abcddata is None:
@@ -3707,7 +4109,8 @@ class spfile:
                 [dcdb, 20 * np.log10(abs(self.abcddata[:, n]) + mag_threshold)]
             )
             yph = np.unwrap(
-                np.concatenate([dcph, np.angle(self.abcddata[:, n], deg=0)])
+                np.concatenate([dcph, np.angle(self.abcddata[:, n], deg=0)]),
+                period=unwrap_period,
             )
 
         yph = yph * 180.0 / np.pi
@@ -3717,15 +4120,23 @@ class spfile:
             ynew_ph = yph
 
         elif len(self.freqs) > 1:
-            ynew_db = self.interpolate_data(ydb, frequencies, freqsin=freqsin, interptype=interptype)
-            ynew_ph = self.interpolate_data(yph, frequencies, freqsin=freqsin, interptype=interptype)
+            ynew_db = self.interpolate_data(
+                ydb, frequencies, freqsin=freqsin, interptype=interptype
+            )
+            ynew_ph = self.interpolate_data(
+                yph, frequencies, freqsin=freqsin, interptype=interptype
+            )
         else:
             ynew_db = np.full(len(frequencies), ydb)
             ynew_ph = np.full(len(frequencies), yph)
 
         if ref:
-            ynew_db = ynew_db - ref.data_array("DB", M, i, j, frequencies, interptype=interptype)
-            ynew_ph = ynew_ph - ref.data_array("UPHASE", M, i, j, frequencies, interptype=interptype)
+            ynew_db = ynew_db - ref.data_array(
+                "DB", M, i, j, frequencies, interptype=interptype
+            )
+            ynew_ph = ynew_ph - ref.data_array(
+                "UPHASE", M, i, j, frequencies, interptype=interptype
+            )
 
         if smoothing > 0:
             smoothing = np.min([len(self.freqs) - 1, smoothing])
@@ -3823,7 +4234,13 @@ class spfile:
         self.change_ref_impedance(refimpedance)
         return block
 
-    def uniform_deembed(self, quantity: float|list, ports: str="all", kind: str="degrees", inplace: int=-1) -> "spfile":
+    def uniform_deembed(
+        self,
+        quantity: float | list,
+        ports: str = "all",
+        kind: str = "degrees",
+        inplace: int = -1,
+    ) -> "spfile":
         """This function deembeds some of the ports of S-parameters. Deembedding quantity can be:
             - Phase in degrees
             - Phase in radians
@@ -3860,7 +4277,7 @@ class spfile:
             portsmask = [1 if i + 1 in ports else 0 for i in range(ps)]
         w = 2 * np.pi * obj.freqs
         N = len(obj.freqs)
-        
+
         if isinstance(
             quantity, (complex, float, int)
         ):  # deembedding is the same for all freqs and ports
@@ -3922,8 +4339,11 @@ class spfile:
         obj.abcddata = None
         return obj
 
-    def S(self, i: int=1, j: int=1, data_format: str="COMPLEX", **kwargs) -> NDArray:
-        """Gives :math:`S_{i j}` in *data_format* format.
+    def S(
+        self, i: int = 1, j: int = 1, data_format: str = "COMPLEX", **kwargs
+    ) -> NDArray:
+        """
+        Gives :math:`S_{i j}` in *data_format* format.
         Uses *data_array* method internally. This is a convenience function for practical use.
 
         Args:
@@ -3937,8 +4357,11 @@ class spfile:
         """
         return self.data_array(data_format, "S", i, j, **kwargs)
 
-    def ABCD(self, i: int=1, j: int=1, data_format: str="COMPLEX", **kwargs) -> NDArray:
-        """Gives :math:`ABCD_{i j}` in *data_format* format.
+    def ABCD(
+        self, i: int = 1, j: int = 1, data_format: str = "COMPLEX", **kwargs
+    ) -> NDArray:
+        """
+        Gives :math:`ABCD_{i j}` in *data_format* format.
         Uses *data_array* method internally. This is a convenience function for practical use.
 
         Args:
@@ -3952,8 +4375,11 @@ class spfile:
         """
         return self.data_array(data_format, "ABCD", i, j, **kwargs)
 
-    def T(self, i: int=1, j: int=1, data_format: str="COMPLEX", **kwargs) -> NDArray:
-        """Return :math:`T_{i j}` in format *data_format*
+    def T(
+        self, i: int = 1, j: int = 1, data_format: str = "COMPLEX", **kwargs
+    ) -> NDArray:
+        """
+        Return :math:`T_{i j}` in format *data_format*
         Uses *data_array* method internally. A convenience function for practical use.
 
         Args:
@@ -3966,8 +4392,11 @@ class spfile:
         """
         return self.data_array(data_format, "T", i, j, **kwargs)
 
-    def Z(self, i: int=1, j: int=1, data_format: str="COMPLEX", **kwargs) -> NDArray:
-        """Return :math:`Z_{i j}` in format *data_format*
+    def Z(
+        self, i: int = 1, j: int = 1, data_format: str = "COMPLEX", **kwargs
+    ) -> NDArray:
+        """
+        Return :math:`Z_{i j}` in format *data_format*
         Uses *data_array* method internally. A convenience function for practical use.
 
         Args:
@@ -3980,8 +4409,11 @@ class spfile:
         """
         return self.data_array(data_format, "Z", i, j, **kwargs)
 
-    def Y(self, i: int=1, j: int=1, data_format: str="COMPLEX", **kwargs) -> NDArray:
-        """Return :math:`Y_{i j}` in format *data_format*
+    def Y(
+        self, i: int = 1, j: int = 1, data_format: str = "COMPLEX", **kwargs
+    ) -> NDArray:
+        """
+        Return :math:`Y_{i j}` in format *data_format*
         Uses *data_array* method internally. A convenience function for practical use.
 
         Args:
@@ -3994,8 +4426,14 @@ class spfile:
         """
         return self.data_array(data_format, "Y", i, j, **kwargs)
 
-    def crop_with_frequency(self, fstart: Optional[float]=None, fstop: Optional[float]=None, inplace: int=-1) -> "spfile":
-        """Crop the points below fstart and above fstop. No recalculation or interpolation occurs.
+    def crop_with_frequency(
+        self,
+        fstart: Optional[float] = None,
+        fstop: Optional[float] = None,
+        inplace: int = -1,
+    ) -> "spfile":
+        """
+        Crop the points below fstart and above fstop. No recalculation or interpolation occurs.
 
         Args:
             fstart (float, optional): Lower frequency for cropping. Default value is None which means no cropping will occur at lower frequency side.
@@ -4047,8 +4485,11 @@ class spfile:
         obj.sdata = obj.sdata[index_begin:index_end, :]
         return obj
 
-    def set_frequency_points(self, frequencies: list|NDArray, interptype: str="spline", inplace: int=-1) -> "spfile":
-        """Set new frequency points. if S-parameter data generator function is available, use that to calculate new S-parameter data. If not, use interpolation/extrapolation. For new frequency points, S-parameters and reference impedances which are in the form of array are re-calculated.
+    def set_frequency_points(
+        self, frequencies: list | NDArray, interptype: str = "spline", inplace: int = -1
+    ) -> "spfile":
+        """
+        Set new frequency points. if S-parameter data generator function is available, use that to calculate new S-parameter data. If not, use interpolation/extrapolation. For new frequency points, S-parameters and reference impedances which are in the form of array are re-calculated.
 
         Args:
             frequencies ((list, numpy.ndarray)): New frequency array in Hz.
@@ -4079,10 +4520,16 @@ class spfile:
             if len(obj.gammas) > 0:
                 gammas = []
                 for i in range(obj.n_ports):
-                    gammas.append(obj.interpolate_data(obj.gammas[i], frequencies, interptype=interptype))
+                    gammas.append(
+                        obj.interpolate_data(
+                            obj.gammas[i], frequencies, interptype=interptype
+                        )
+                    )
                 obj.gammas = np.array(gammas)
         except Exception as e:
-            print(f"Error at setting gammas in set_frequency_points function: {repr(e)}")
+            print(
+                f"Error at setting gammas in set_frequency_points function: {repr(e)}"
+            )
 
         if obj.sparam_gen_func is not None:
             obj.freqs = frequencies
@@ -4100,7 +4547,9 @@ class spfile:
                 for i in range(1, obj.n_ports + 1):
                     for j in range(1, obj.n_ports + 1):
                         n = (i - 1) * obj.n_ports + (j - 1)
-                        sdata[:, n] = obj.data_array("COMPLEX", "S", i, j, frequencies, interptype=interptype)
+                        sdata[:, n] = obj.data_array(
+                            "COMPLEX", "S", i, j, frequencies, interptype=interptype
+                        )
                 obj.freqs = frequencies
                 obj.sdata = sdata
         obj.zdata = None
@@ -4109,7 +4558,9 @@ class spfile:
         obj.abcddata = None
         return obj
 
-    def set_frequency_points_array(self, fstart: float, fstop: float, number_of_points: int, inplace: int=-1) -> "spfile":
+    def set_frequency_points_array(
+        self, fstart: float, fstop: float, number_of_points: int, inplace: int = -1
+    ) -> "spfile":
         """Set the frequencies of the object using start-end frequencies and number of points.
 
         Args:
@@ -4126,7 +4577,7 @@ class spfile:
             inplace=inplace,
         )
 
-    def loss_to_s2p(self, inplace: int=-1) -> "spfile":
+    def loss_to_s2p(self, inplace: int = -1) -> "spfile":
         """
         Convert 1-port ``SPFILE`` object to 2-port ``SPFILE`` object by assuming the 1-port S-parameter data is obtained by thru calibration and assuming perfect matching at both ports.
 
@@ -4156,7 +4607,7 @@ class spfile:
 
         return obj
 
-    def ref_to_s2p(self, inplace:int=-1):
+    def ref_to_s2p(self, inplace: int = -1):
         """
         Convert 1-port ``SPFILE`` object to 2-port ``SPFILE`` object by assuming the 1-port S-parameter data is
         input impedance from both ports and insertion loss is 120dB.
@@ -4192,7 +4643,7 @@ class spfile:
 
         if not hasattr(obj.gammas, "__iter__"):
             obj.gammas = [obj.gammas, obj.gammas]
-        elif len(obj.gammas)>0:
+        elif len(obj.gammas) > 0:
             obj.gammas = [obj.gammas[0], obj.gammas[0]]
 
         return obj
@@ -4265,7 +4716,7 @@ class spfile:
         return obj
 
     @classmethod
-    def series_impedance(cls, Z, freqs=None):
+    def series_impedance(cls, Z, freqs=None, Zref=50.0):
         """Create an ``spfile`` object corresponding to a 2-port with only one series impedance
 
         Args:
@@ -4279,14 +4730,23 @@ class spfile:
         # obj.set_sparam_gen_func(lambda x: network.abcd2s(network.series_z(Z)))
         if np.isscalar(Z):  # use scalar Z for all freqs
             Z = np.ones(len(freqs)) * Z
+        if np.isscalar(Zref):  # use scalar Z for all freqs
+            Zref = np.ones(len(freqs)) * Zref
         for i, zimp in enumerate(Z):
             obj.set_smatrix_at_frequency_point(
-                i, network.abcd2s(network.series_z(zimp), Zo=50.0)
+                i, network.abcd2s(network.series_z(zimp), Zo=Zref[i])
             )
+        obj.gammas = [[None] * len(obj.freqs), [None] * len(obj.freqs)]
         return obj
 
     @classmethod
-    def ideal_freq_independent_network(cls, Smatrix, freqs=None):
+    def ideal_freq_independent_network(
+        cls,
+        smatrix,
+        freqs=None,
+        portnames: Optional[list[str]] = None,
+        impedance: int | float | complex = 50.0,
+    ):
         """Create an ``spfile`` object which has the same S-parameters for all frequencies.
 
         Args:
@@ -4296,10 +4756,13 @@ class spfile:
         Returns:
             spfile: An spfile object.
         """
-        obj = cls(n_ports=2, freqs=freqs)
-
+        c = np.shape(smatrix)[0]
+        obj = cls(n_ports=c, freqs=freqs)
+        if portnames is not None:
+            obj.port_names = portnames[:]
         for i in range(len(obj.freqs)):
-            obj.set_smatrix_at_frequency_point(i, Smatrix)
+            obj.set_smatrix_at_frequency_point(i, smatrix)
+        obj.refimpedance = obj.n_ports * [impedance]
         return obj
 
     @classmethod
@@ -4313,8 +4776,32 @@ class spfile:
         Returns:
             spfile: An spfile object.
         """
-        
-        return cls.ideal_freq_independent_network(network.ideal_att(attenuation, db=True), freqs=freqs)
+
+        return cls.ideal_freq_independent_network(
+            network.ideal_att(attenuation, db=True), freqs=freqs
+        )
+
+    @classmethod
+    def ideal_single2mixed(cls, freqs=None, portnames=None, impedance: int | float | complex = 50.0):
+        """Create an ``spfile`` object of an ideal single-ended to differential converter. Check docstring of mwtoolbox.network.single2mixed.
+
+        Args:
+
+            freqs (list or numpy.ndarray, optional): Frequency points of new :SPFILE: object.
+            portnames (list of strings, optional): Port names.
+            impedance(int, float or complex, optional): Reference impedance applied to all ports.
+
+        Returns:
+            spfile: An spfile object.
+        """
+        if portnames is None:
+            portnames = ["IN1", "IN2", "EVEN", "ODD"]
+        return cls.ideal_freq_independent_network(
+            network.single2mixed(),
+            freqs=freqs,
+            portnames=portnames,
+            impedance=impedance,
+        )
 
     @classmethod
     def microstrip_line(cls, length, w, h, t, er, freqs=None):
@@ -4337,7 +4824,7 @@ class spfile:
             Z, eeff = tlines.z_eeff_disp_thick_microstrip(w, h, t, er, freq)
             theta = 2 * np.pi * freq * np.sqrt(eeff) / c0 * length
             return network.abcd2s(network.tline(Z, theta))
-        
+
         obj.set_sparam_gen_func(spr)
         return obj
 

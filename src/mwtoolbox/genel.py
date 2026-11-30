@@ -11,6 +11,7 @@ import cProfile
 from copy import deepcopy
 import os
 from functools import lru_cache
+import sympy as sp
 
 Np2dB = 8.68589 # coefficient to convert from alpha to dB/m (20.0*log10(e))
                 # unit of alpha is 1/m (Neper)
@@ -262,7 +263,7 @@ def convert2pq(sayilar, defaultunits=None):
                 sonuc = pq.Quantity(float(number), unit)
             else:
                 sonuc = None
-            if sonuc:
+            if sonuc is not None:
                 sonuclar.append(float(sonuc.simplified.magnitude))
             else: # sonuc = None
                 print("None input is detected and assumed to be 0!")
@@ -519,6 +520,27 @@ def crossing(xvals, yvals, level):
         y1 = np.abs(arr1[indices  ])
         y2 = np.abs(arr1[indices+1])
         return (y1 * f2 + y2 * f1) / (y1 + y2)
+
+
+def numpy_to_sympy_exact(A):
+    """float64/complex128 -> EXACT SymPy numbers."""
+    A = np.asarray(A)
+    def elem(i, j):
+        v = A[i, j]
+        if np.iscomplexobj(A):
+            return sp.Rational(float(np.real(v))) + sp.I*sp.Rational(float(np.imag(v)))
+        return sp.Rational(float(v))
+    return sp.Matrix(A.shape[0], A.shape[1], elem)
+
+def numpy_to_sympy_float(A_np, dps=50):
+    A = np.asarray(A_np)
+    def f(x): return sp.Float(sp.Rational(float(x)), dps)
+    def elem(i, j):
+        v = A[i, j]
+        if np.iscomplexobj(A):
+            return f(np.real(v)) + sp.I*f(np.imag(v))
+        return f(v)
+    return sp.Matrix(A.shape[0], A.shape[1], elem)
 
 
 if __name__ == "__main__":

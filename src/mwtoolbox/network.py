@@ -487,5 +487,32 @@ def connect_2_ports_retain(Smatrix,k,m):
     Sm = connect_2_ports(Sm,k,ps)
     return Sm
 
+def single2mixed():
+    """
+    S-parameters of ideal 4-port network which convert 2 single-ended ports to 1 even and 1 odd mode differential ports. It is assumed that Zo=Zoe=Zoo which is true only for uncoupled transmission lines. Single-ended ports: (1, 2), even-mode port 3, odd-mode port 4 (positive pin 1, negative pin 2)). If the single ended S-parameters to be converted are referenced to 50Ω, then in the final S-parameters including common and differential ports, differential port impedance is 100Ω and common mode impedance is 25Ω.
+    """
+    S = np.matrix([
+        [0,  0, 1,  1],
+        [0,  0, 1, -1],
+        [1,  1, 0,  0],
+        [1, -1, 0,  0],
+    ])
+    S=1.0/np.sqrt(2)*S
+    return S
+
+def single2mixed_M():
+    """
+    M-matrix used to convert 4-port single-ended s-parameters to mixed-mode s-parameters. It is assumed that Zoo=Zoe=Zo which is true only for uncoupled transmission lines.
+    Reference: Mixed-mode S-parameters and Conversion Techniques (https://www.intechopen.com/chapters/9636)
+    """
+    M = np.matrix([
+        [1, -1, 0,  0],
+        [0,  0, 1, -1],
+        [1,  1, 0,  0],
+        [0,  0, 1,  1],
+    ])
+    return 1.0/np.sqrt(2)*M
+
+
 if __name__=="__main__":
     print(ideal_nport(4))

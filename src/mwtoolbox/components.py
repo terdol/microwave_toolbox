@@ -50,7 +50,7 @@ def zo_eeff_wire_on_grounded_substrate(arg, defaultunits=None):
             4.  Impedance ; impedance
             5.  Effective Diel. Permittivity ;
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -84,7 +84,7 @@ def ind_straight_round_wire(arg, defaultunits=None):
             6. Inductance ;inductance
             7. Impedance ; impedance
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -122,7 +122,7 @@ def zo_eeff_straight_wire_over_substrate(arg, defaultunits=None):
             5.  Impedance ; impedance
             6.  Effective Diel. Permittivity ;
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -158,7 +158,7 @@ def ind_straight_flat_wire(arg, defaultunits=None):
             7.  Inductance ;inductance
             8.  Impedance ;impedance
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -194,7 +194,7 @@ def ind_microstrip_via_hole(arg, defaultunits=None):
             2. Substrate Thickness ;length
             3. Inductance ; inductance
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -231,7 +231,7 @@ def ind_air_core_coil(arg, defaultunits=None):
             5. Inductance ; inductance
             6. Resonance Frequency ; frequency
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -269,7 +269,7 @@ def ind_bond_wire(arg, defaultunits=None):
             4. Angle At End Points In Degrees ; angle
             5. Inductance ;inductance
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -319,7 +319,7 @@ def chebyshev_quarter_wave_impedance_transformer(arg, defaultunits=None):
             7.  Impedances ; impedance
             8.  Return Loss at Test Frequency ;
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -394,7 +394,7 @@ def binomial_quarter_wave_impedance_transformer(arg, defaultunits=None):
             6.  Impedances ; impedance
             7.  Bandwidth ; frequency
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -449,7 +449,7 @@ def tee_attenuator_synthesis(arg, defaultunits=None):
             7. P2 ;
             8. P3 ;
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -482,7 +482,7 @@ def tee_attenuator_analysis(arg, defaultunits=None):
             7. P2 ;
             8. P3 ;
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -523,7 +523,7 @@ def pi_attenuator_synthesis(arg, defaultunits=None):
             7. P2 ;
             8. P3 ;
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -557,7 +557,7 @@ def pi_attenuator_analysis(arg, defaultunits=None):
             7. P2 ;
             8. P3 ;
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -598,7 +598,7 @@ def bridged_tee_attenuator_synthesis(arg, defaultunits=None):
             4. S(1,1) ;
             5. S(2,1) ;
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -628,7 +628,7 @@ def bridged_tee_attenuator_analysis(arg, defaultunits=None):
             4. S(1,1) ;
             5. S(2,1) ;
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -673,7 +673,7 @@ def dual_frequency_transformer(arg, defaultunits=None):
             6. Z2; impedance
             7. Electrical Length ; angle
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -708,7 +708,7 @@ def symmetric_lange_coupler(arg, defaultunits=None):
             4. Zoo;impedance
             5. Zoe;impedance
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -743,7 +743,7 @@ def awg2dia(arg, defaultunits=None):
             2. Diameter ;length
             3. Current rating in still air ; current
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -783,7 +783,7 @@ def dia2awg(arg, defaultunits=None):
             2. Diameter ;length
             3. Current rating in still air ; current
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -824,7 +824,7 @@ def pcb_track_current_capacity_ipc(arg, defaultunits=None):
             4. External if 1, Internal if 0;
             5. Current ; current
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -856,7 +856,7 @@ def pcb_track_current_capacity(arg, defaultunits=None):
             7. External if 1, Internal if 0;
             8. Current ; current
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -884,7 +884,7 @@ def optimum_mitered_90_deg_microstrip_bend(arg, defaultunits=None):
             2.  Substrate Height;length
             3.  Miter Length; length
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -915,7 +915,7 @@ def optimum_mitered_arbitrary_angle_microstrip_bend(arg, defaultunits=None):
             3.  Angle (0-180 degrees); angle ;
             4.  Miter Length; length ;
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -968,7 +968,7 @@ def interference_phase_amp_error(arg, defaultunits=None):
             2. Amplitude Error;
             3. Phase Error; angle
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -998,7 +998,7 @@ def parallel_plate_cap(arg, defaultunits=None):
             6. Capacitance; capacitance
             7. Impedance; impedance
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -1038,7 +1038,7 @@ def circular_plate_cap(arg, defaultunits=None):
             5. Capacitance; capacitance
             6. Impedance; impedance
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -1055,6 +1055,58 @@ def circular_plate_cap(arg, defaultunits=None):
     )
     return arg
 
+def ideal_cap(arg, defaultunits=None):
+    """Ideal Capacitance.
+
+    Args:
+        arg(list): First 2 arguments are inputs.
+
+            1. Frequency; frequency
+            2. Capacitance; capacitance
+            3. Impedance; impedance
+
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
+
+    Returns:
+        list: arg
+    """
+    if not defaultunits:
+        defaultunits = [""] * len(arg) * 2
+    arg = arg[:2]
+    newargs = convert2pq(arg, defaultunits)
+    freq, cap = tuple(newargs)
+    impedance = 1.0 / (2.0 * np.pi * freq * cap)
+    arg.extend(
+        [prettystring(impedance, defaultunits[2])]
+    )
+    return arg
+
+def ideal_inductor(arg, defaultunits=None):
+    """Ideal Capacitance.
+
+    Args:
+        arg(list): First 2 arguments are inputs.
+
+            1. Frequency; frequency
+            2. Inductance; inductance
+            3. Impedance; impedance
+
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
+
+    Returns:
+        list: arg
+    """
+    if not defaultunits:
+        defaultunits = [""] * len(arg) * 2
+    arg = arg[:2]
+    newargs = convert2pq(arg, defaultunits)
+    freq, ind = tuple(newargs)
+    impedance = 2.0 * np.pi * freq * ind
+    arg.extend(
+        [prettystring(impedance, defaultunits[2])]
+    )
+    return arg
+
 
 def shorten_90_degree_line(arg, defaultunits=None):
     """Shortening 90 Degree Line with a capacitive load.
@@ -1068,7 +1120,7 @@ def shorten_90_degree_line(arg, defaultunits=None):
             4. Impedance (Zx); impedance
             5. Capacitance ; capacitance
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -1100,7 +1152,121 @@ def z_wg_te10(er, a, b, freq, formulation=1):
     return imp
 
 
-def homogeneous_rect_waveguide_parameters_te(arg, defaultunits=None):
+
+def homogeneous_circular_waveguide_parameters(arg, defaultunits=None):
+    """Homogeneous Circular Waveguide Parameters.
+    Ref: Advanced Engineering Electromagnetics, by Constantine Balanis
+    This paper gives different formulae, but I did not check for equivalence: Attenuation in Lossy Circular Waveguides (Kim Ho Yeap, Eric Vun Shiung Wong, Humaira Nisar, Kazuhiro Hirasawa, and Takefumi Hiraguri)
+
+    Args:
+        arg(list): First 9 arguments are inputs.
+
+            1. Dielectric Permittivity in Waveguide;
+            2. Waveguide Radius;length
+            3. Mode (0: TE, 1: TM);
+            4. M (angular);
+            5. N (radial);
+            6. Tand Of Dielectric;
+            7. Electrical Conductivity Of Walls; electrical conductivity
+            8. Frequency; frequency
+            9. Physical Length;length
+            10. Cond Loss; loss per length
+            11. Diel Loss; loss per length
+            12. Cutoff Freq; frequency
+            13. Lambda_Guided;length
+            14. Impedance (Wave); impedance
+            15. Electrical Length; angle
+            16. Group Velocity;
+            17. Group Delay; time
+            18. Cutoff Mode(0,1); frequency
+            19. Cutoff Mode(0,2); frequency
+            20. Cutoff Mode(0,3); frequency
+            21. Cutoff Mode(0,4); frequency
+            22. Cutoff Mode(1,1); frequency
+            23. Cutoff Mode(1,2); frequency
+            24. Cutoff Mode(1,3); frequency
+            25. Cutoff Mode(1,4); frequency
+            26. Cutoff Mode(2,1); frequency
+            27. Cutoff Mode(2,2); frequency
+            28. Cutoff Mode(2,3); frequency
+            29. Cutoff Mode(2,4); frequency
+            30. Cutoff Mode(3,1); frequency
+            31. Cutoff Mode(3,2); frequency
+            32. Cutoff Mode(3,3); frequency
+            33. Cutoff Mode(3,4); frequency
+
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
+
+    Returns:
+        list: arg
+    """
+    arg = arg[:9]
+    newargs = convert2pq(arg, defaultunits)
+    er, rad, mode, m, n, tand, sigma, freq, phy_length = tuple(newargs)
+    # mode=0 means TE mode, mode=1 means TM mode.
+    mode = np.round(mode)
+    mu = 1.0 # of dielectric
+    skin_depth = csqrt((1.0 / (pi * freq * mu0 * sigma)))
+    k = 2 * pi * freq * csqrt(er) / co
+    eta = eta0 / csqrt(er)
+
+    if mode==0:
+        zero = scipy.special.jnp_zeros(m, n)[-1]
+        kc = zero / rad
+        beta = csqrt(k * k - kc * kc)
+        fc = zero / (2 * pi * rad * np.sqrt(mu * mu0 * er * eps0))
+        imp = eta / np.sqrt(1 - (fc / freq) ** 2)
+        fcs = []
+        for i in range(4):
+            zeros = scipy.special.jnp_zeros(i, 4)
+            fcs.extend([z / (2 * pi * rad * np.sqrt(mu * mu0 * er * eps0)) for z in zeros])
+    elif mode==1:
+        zero = scipy.special.jn_zeros(m, n)[-1]
+        kc = zero / rad
+        beta = csqrt(k * k - kc * kc)
+        fc = zero / (2 * pi * rad * np.sqrt(mu * mu0 * er * eps0))
+        imp = eta * np.sqrt(1 - (fc / freq) ** 2)
+        fcs = []
+        for i in range(4):
+            zeros = scipy.special.jn_zeros(i, 4)
+            fcs.extend([z / (2 * pi * rad * np.sqrt(mu * mu0 * er * eps0)) for z in zeros])
+    Rs = 1.0 / sigma / skin_depth
+
+    if mode == 0:  # TE mode
+        alpha_c = (
+            Rs / (rad * eta * csqrt(1-(fc/freq)**2))
+            * ((fc/freq)**2 + (m*m) / (zero**2-m*m))
+        )
+    elif mode == 1:  # TM mode
+        alpha_c = Rs / (rad * eta * csqrt(1.0 - (fc / freq) ** 2))
+    alpha_d = 0.5 * k * tand / csqrt(1.0 - ((kc / k)) ** 2)
+        
+    loss_cond = 20.0 * alpha_c * np.log10(np.exp(1))  # dB/m
+    loss_diel = 20.0 * alpha_d * np.log10(np.exp(1))  # dB/m
+
+    groupvelocity = co / 2.0 / csqrt(er) * np.sqrt(1 - (fc / freq) ** 2)
+    groupdelay = phy_length / groupvelocity
+    argout = [
+        loss_cond,
+        loss_diel,
+        fc,
+        2 * pi / beta,
+        imp,
+        phy_length * beta,
+        groupvelocity,
+        groupdelay,
+    ]
+    argout.extend(fcs)
+    arg = arg + [
+        prettystring(argout[i], defaultunits[len(arg) + i]) for i in range(len(argout))
+    ]
+    # arg = arg + [prettystring(argout[i], units[i])
+    # for i in range(len(argout))]
+    arg[-18] += " m/s"
+    return arg
+
+
+def homogeneous_rect_waveguide_parameters(arg, defaultunits=None):
     """Homogeneous Rectangular Waveguide Parameters.
     Reference:  Marcuvitz Waveguide Handbook s.253
 
@@ -1121,12 +1287,31 @@ def homogeneous_rect_waveguide_parameters_te(arg, defaultunits=None):
             12. Diel Loss; loss per length
             13. Cutoff Freq; frequency
             14. Lambda_Guided;length
-            15. Impedance; impedance
+            15. Impedance (P-V); impedance
             16. Electrical Length; angle
             17. Group Velocity;
             18. Group Delay; time
+            19. Cutoff Mode(0,1); frequency
+            20. Cutoff Mode(0,2); frequency
+            21. Cutoff Mode(0,3); frequency
+            22. Cutoff Mode(0,4); frequency
+            23. Cutoff Mode(1,0); frequency
+            24. Cutoff Mode(1,1); frequency
+            25. Cutoff Mode(1,2); frequency
+            26. Cutoff Mode(1,3); frequency
+            27. Cutoff Mode(1,4); frequency
+            28. Cutoff Mode(2,0); frequency
+            29. Cutoff Mode(2,1); frequency
+            30. Cutoff Mode(2,2); frequency
+            31. Cutoff Mode(2,3); frequency
+            31. Cutoff Mode(2,4); frequency
+            32. Cutoff Mode(3,0); frequency
+            33. Cutoff Mode(3,1); frequency
+            34. Cutoff Mode(3,2); frequency
+            35. Cutoff Mode(3,3); frequency
+            36. Cutoff Mode(3,4); frequency
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -1146,28 +1331,11 @@ def homogeneous_rect_waveguide_parameters_te(arg, defaultunits=None):
     imp_te = z_wg_te10(er, a, b, freq)
     Rs = 1.0 / sigma / skin_depth
 
-    # if (n==0):
-    # Pdiss=    (1/sigma/skin_depth)*((a/2+b)+0.5*(k*k-kc*kc)*pi*pi*(m*m/a)/(kc**4))
-    # Pt=   0.25*(k*k-kc*kc)*a*b*imp_te*pi*pi*m*m/a/a/(kc**4)
-    # elif (m==0):
-    # Pdiss=(1/sigma/skin_depth)*((a+b/2)+0.5*(k*k-kc*kc)*pi*pi*(n*n/b)/(kc**4))
-    # Pt=   0.25*(k*k-kc*kc)*a*b*imp_te*pi*pi*n*n/b/b/(kc**4)
-    # else:
-    # Pdiss=(1/sigma/skin_depth)*((a+b)/2+0.5*(k*k-kc*kc)*pi*pi*(n*n/b+m*m/a)/(kc**4))
-    # Pt=   0.125*(k*k-kc*kc)*a*b*imp_te*pi*pi*((m/a)**2+(n/b)**2)/(kc**4)
-
-    # alpha_c=0.5*Pdiss/Pt
-    # alpha_d=4*pi*pi*freq*freq*mu0*er*eps0*tand/2./beta
-
     if mode == 0:  # TE mode
         if n == 0:
             alpha_c = (
-                2
-                * Rs
-                * (0.5 + b / a * ((kc / k)) ** 2)
-                / b
-                / eta
-                / csqrt(1.0 - ((kc / k)) ** 2)
+                2 * Rs * (0.5 + b / a * ((kc / k)) ** 2)
+                / (b * eta * csqrt(1.0 - ((kc / k)) ** 2))
             )
         else:
             alpha_c = (0.5 + b / a) * ((kc / k)) ** 2 + (
@@ -1179,41 +1347,30 @@ def homogeneous_rect_waveguide_parameters_te(arg, defaultunits=None):
         alpha_c = 2 * Rs * alpha_c / b / eta / csqrt(1.0 - ((kc / k)) ** 2)
     alpha_d = 0.5 * k * tand / csqrt(1.0 - ((kc / k)) ** 2)
 
-    cutoff = co / 2.0 / csqrt(er) * csqrt((m / a) ** 2.0 + (n / b) ** 2.0)
+    fc = co / 2.0 / csqrt(er) * csqrt((m / a) ** 2.0 + (n / b) ** 2.0)
+    fcs = [co / 2.0 / csqrt(er) * csqrt((i / a) ** 2.0 + (j / b) ** 2.0)
+           for i in range(4) for j in range(5) if i>0 or j>0]
     loss_cond = 20.0 * alpha_c * np.log10(np.exp(1))  # dB/m
     loss_diel = 20.0 * alpha_d * np.log10(np.exp(1))  # dB/m
-    groupvelocity = co / 2.0 / csqrt(er) * np.sqrt(1 - (cutoff / freq) ** 2)
+    groupvelocity = co / 2.0 / csqrt(er) * np.sqrt(1 - (fc / freq) ** 2)
     groupdelay = phy_length / groupvelocity
     argout = [
         loss_cond,
         loss_diel,
-        cutoff,
+        fc,
         2 * pi / beta,
         imp_te,
         phy_length * beta,
         groupvelocity,
         groupdelay,
     ]
-    # units = [defaultunits[len(arg) + i] for i in range(len(argout))]
-    # for i in range(len(units)):
-    # units[i] = units[i].replace("loss per length",defaultunits["loss per length"])
-    # units[i] = units[i].replace("length",defaultunits["length"])
-    # units[i] = units[i].replace("frequency",defaultunits["frequency"])
-    # units[i] = units[i].replace("time",defaultunits["time"])
-    # units[i] = units[i].replace("electrical conductivity",defaultunits["electrical conductivity"])
-    # units[i] = units[i].replace("thermal conductivity",defaultunits["thermal conductivity"])
-    # units[i] = units[i].replace("impedance",defaultunits["impedance"])
-    # units[i] = units[i].replace("capacitance",defaultunits["capacitance"])
-    # units[i] = units[i].replace("inductance",defaultunits["inductance"])
-    # units[i] = units[i].replace("temperature",defaultunits["temperature"])
-    # units[i] = units[i].replace("current",defaultunits["current"])
-    # units[i] = units[i].replace("power",defaultunits["power"])
+    argout.extend(fcs)
     arg = arg + [
         prettystring(argout[i], defaultunits[len(arg) + i]) for i in range(len(argout))
     ]
     # arg = arg + [prettystring(argout[i], units[i])
     # for i in range(len(argout))]
-    arg[-2] += " m/s"
+    arg[16] += " m/s"
     return arg
 
 
@@ -1234,7 +1391,7 @@ def inductive_post_in_waveguide(arg, defaultunits=None):
             8. Capacitance; capacitance
             9. Impedance; impedance
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -1378,7 +1535,7 @@ def inductive_window_in_waveguide(arg, defaultunits=None):
             8. Capacitance; capacitance
             9. Impedance; impedance
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -1472,7 +1629,7 @@ def evanescent_wg_equivalent(arg, defaultunits=None):
             9. Shunt Inductance For Series-Shunt-Series Model; inductance
             10. Characteristic Impedance; impedance
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -1562,7 +1719,7 @@ def rect_wg_to_evanescent_rect_wg_step(a1, a2):
             3. Inductance; inductance
             4. Turns Ratio;
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -1599,7 +1756,7 @@ def star_to_triangle_transformation(arg, defaultunits=None):
             5. Z2'; impedance
             6. Z3'; impedance
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -1631,7 +1788,7 @@ def triangle_to_star_transformation(arg, defaultunits=None):
             5. Z2'; impedance
             6. Z3'; impedance
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -1679,7 +1836,7 @@ def gysel_power_divider(arg, defaultunits=None):
             9. Z3; impedance
             10. Z4; impedance
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -1716,7 +1873,7 @@ def dual_transformation1(arg, defaultunits=None):
             7.  L2' ; inductance
             8.  C2' ; capacitance
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -1756,7 +1913,7 @@ def dual_transformation2(arg, defaultunits=None):
             7.  L2' ; inductance
             8.  C2' ; capacitance
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -1797,7 +1954,7 @@ def thermal_conductance_of_via_farm(arg, defaultunits):
             9. Thermal Conductance (W/K) ;
             10. Thermal Resistance (K/W) ;
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -1862,7 +2019,7 @@ def exponential_taper_impedance_transformer(arg, defaultunits=None):
             6.  Impedances ; impedance
             7.  Return Loss ;
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -1905,7 +2062,7 @@ def triangular_taper_impedance_transformer(arg, defaultunits=None):
             6.  Impedances ; impedance
             7.  Return Loss ;
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -1946,10 +2103,10 @@ def triangular_taper_impedance_transformer(arg, defaultunits=None):
     return arg
 
 
-def patch_antenna_analysis(arg, defaultunits=None):
-    """Calculates performance and impedance values for an N-section Chebyshev Impedance Taper.
+def microstrip_patch_antenna_analysis(arg, defaultunits=None):
+    """Calculates performance of a microstrip patch antenna.
+    L: length in the direction of feed.
     Ref: Overview of Microstrip Antennas (Jackson) (Presentation)
-    Reference:  Foundations for Microwave Engineering, Collin
 
     Args:
         arg(list): First 6 arguments are inputs.
@@ -1962,8 +2119,9 @@ def patch_antenna_analysis(arg, defaultunits=None):
             6.  Metal Conductivity ; electrical conductivity
             7.  Resonance Frequency (f) ; frequency
             8.  Bandwidth ; frequency
+            9.  Efficiency ; 
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -1978,8 +2136,9 @@ def patch_antenna_analysis(arg, defaultunits=None):
     f = co / (2 * sqrt(er) * (L + dL))
     k0 = 2 * pi * f / co
     c1 = 1 - 1 / er + 2 / 5 / er**2
+    # efficiency of horizontal electric dipole
     erhed = 1 / (1 + 3 * pi * k0 * h * (1 - 1 / er) ** 3 / 4 / c1)
-    Rs = sqrt(pi * f * mu0 / cond)
+    rs = sqrt(pi * f * mu0 / cond)
 
     c2 = -0.0914153
     a2 = -0.16605
@@ -1991,13 +2150,14 @@ def patch_antenna_analysis(arg, defaultunits=None):
         + c2 * (k0 * L) ** 2 / 5
         + a2 * c2 * (k0 * w) ** 2 * (k0 * L) ** 2 / 70
     )
-    Qd = 1 / tand
-    Qc = eta0 * k0 * h / 2 / Rs
-    Qsp = 3 / 16 * (2 * pi * er * L) / (k0 * p * c1 * w * h)
-    Qsw = Qsp * erhed / (1 - erhed)
-    Q = 1 / (1 / Qd + 1 / Qc + 1 / Qsp / erhed)
-    BW = 1 / sqrt(2) / Q
-    argout = [f, BW]
+    qd = 1 / tand
+    qc = eta0 * k0 * h / 2 / rs
+    qsp = 3 / 16 * (2 * pi * er * L) / (k0 * p * c1 * w * h)
+    qsw = qsp * erhed / (1 - erhed)
+    q = 1 / (1 / qd + 1 / qc + 1 / qsp / erhed)
+    bw = 1 / sqrt(2) / q
+    eff = erhed / (1 + erhed * (1/qd+1/qc) * qsp)
+    argout = [f, bw, eff]
     arg = arg + [
         prettystring(argout[i], defaultunits[len(arg) + i]) for i in range(len(argout))
     ]
@@ -2019,7 +2179,7 @@ def chebyshev_taper_impedance_transformer(arg, defaultunits=None):
             6.  Impedances ; impedance
             7.  Return Loss ;
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -2117,7 +2277,7 @@ def klopfenstein_taper_impedance_transformer(arg, defaultunits=None):
             8.  Impedances ; impedance
             9.  MAG(Reflection Coefficient) ;
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -2174,7 +2334,7 @@ def absorptive_filter_equalizer(arg, defaultunits=None):
             6.  Zeven ;  impedance
             7.  Zodd ;  impedance
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -2232,7 +2392,7 @@ def series_parallel_RC_analysis(arg, defaultunits=None):
             4.  Parallel Resistance (Rp) ; impedance
             5.  Parallel Capacitance (Cp) ; capacitance
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -2261,7 +2421,7 @@ def series_parallel_RC_synthesis(arg, defaultunits=None):
             4.  Parallel Resistance (Rp) ; impedance
             5.  Parallel Capacitance (Cp) ; capacitance
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
     Returns:
         list: arg
     """
@@ -2293,7 +2453,7 @@ def lc_balun(arg, defaultunits=None):
             8.  S21 (dB) ;
             9.  S31 (dB) ;
 
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
@@ -2368,7 +2528,7 @@ def rect_cavity_res_freq_analysis(arg, defaultunits=None):
             19.  Mode-14 ; frequency
             20.  Mode-15 ; frequency
             21.  Mode-16 ; frequency
-        defaultunits(list, optional): Default units for quantities in *arg* list. Default is [] which means SI units will be used if no unit is given in *arg*.
+        defaultunits(list, optional): Default units for quantities in *arg* list. Default is None which means SI units will be used if no unit is given in *arg*.
 
     Returns:
         list: arg
